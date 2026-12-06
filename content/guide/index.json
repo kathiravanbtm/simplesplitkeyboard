@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "what-handwired-means",
+    "title": "What handwired means",
+    "file": "what-handwired-means.md"
+  },
+  {
+    "slug": "parts-and-tools",
+    "title": "Parts and tools",
+    "file": "parts-and-tools.md"
+  },
+  {
+    "slug": "wiring-the-matrix",
+    "title": "Wiring the matrix",
+    "file": "wiring-the-matrix.md"
+  },
+  {
+    "slug": "firmware",
+    "title": "Firmware",
+    "file": "firmware.md"
+  },
+  {
+    "slug": "printing-the-case",
+    "title": "Printing the case",
+    "file": "printing-the-case.md"
+  },
+  {
+    "slug": "assembly",
+    "title": "Assembly",
+    "file": "assembly.md"
+  },
+  {
+    "slug": "testing-and-troubleshooting",
+    "title": "Testing and troubleshooting",
+    "file": "testing-and-troubleshooting.md"
+  }
+]
