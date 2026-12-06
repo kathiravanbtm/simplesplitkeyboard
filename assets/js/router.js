@@ -402,6 +402,15 @@ function renderPrint(variant) {
     return section;
   }
 
+  if (!print.source || typeof print.tested !== "boolean") {
+    section.append(
+      emptyState(
+        "Print settings are hidden until the source and tested flag are added.",
+      ),
+    );
+    return section;
+  }
+
   const list = document.createElement("dl");
   list.className = "detail-list";
 
@@ -457,6 +466,9 @@ function renderBom(variant) {
   list.className = "bom-list";
 
   for (const item of variant.bom) {
+    if (!item) {
+      continue;
+    }
     const entry = document.createElement("li");
     if (typeof item === "string") {
       entry.textContent = item;
