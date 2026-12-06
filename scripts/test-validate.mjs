@@ -209,6 +209,31 @@ const cases = [
     },
   },
   {
+    name: "unknown switches value",
+    mutate(fixture) {
+      fixture.models[0].variants[0].switches = "bogus";
+    },
+  },
+  {
+    name: "unknown status value",
+    mutate(fixture) {
+      fixture.models[0].variants[0].status = "bogus";
+    },
+  },
+  {
+    name: "duplicate variant id",
+    mutate(fixture) {
+      fixture.models[0].variants[1].id = "one";
+    },
+  },
+  {
+    name: "duplicate file id",
+    mutate(fixture) {
+      const files = fixture.models[0].variants[0].files;
+      files.push({ ...files[0] });
+    },
+  },
+  {
     name: "site.json missing a required key",
     mutate(fixture) {
       delete fixture.site.upi;
