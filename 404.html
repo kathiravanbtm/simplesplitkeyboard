@@ -3,13 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var segments = location.pathname.split("/").filter(Boolean);
+      var onGithubPages = /\.github\.io$/i.test(location.hostname);
+      var base = onGithubPages && segments.length > 0 ? "/" + segments[0] + "/" : "/";
+      var baseElement = document.createElement("base");
+      baseElement.href = base;
+      document.head.appendChild(baseElement);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var skip = document.getElementById("skip-link");
+        if (skip) {
+          skip.href = location.pathname + location.search + "#main";
+        }
+      });
+    }());
+  </script>
   <title>Page not found | Simple Split Keyboard</title>
   <meta name="description" content="The page you asked for does not exist. Try the home page or the model list.">
   <meta property="og:title" content="Page not found | Simple Split Keyboard">
   <meta property="og:description" content="The page you asked for does not exist. Try the home page or the model list.">
 </head>
 <body>
-  <a href="#main">Skip to main content</a>
+  <a href="#main" id="skip-link">Skip to main content</a>
   <header>
     <a href="./">Simple Split Keyboard</a>
     <nav aria-label="Main">
