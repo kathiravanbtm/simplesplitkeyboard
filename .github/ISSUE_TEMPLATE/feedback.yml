@@ -1,0 +1,32 @@
+name: Feedback
+description: Send feedback about the site, the data or the guide.
+title: "[Feedback] "
+labels:
+  - feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for feedback about the site itself. For a broken file or a fit problem, use the fit issue form.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What should change, and why.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or model
+      description: Link or name the page this is about, if it is about one page.
+      placeholder: Corne, tented variant
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Contact
+      description: Optional. Leave blank if you do not want a reply.
+    validations:
+      required: false

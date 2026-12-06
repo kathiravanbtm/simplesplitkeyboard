@@ -1,0 +1,61 @@
+name: Fit issue
+description: Report a file that does not fit or does not match its description.
+title: "[Fit] "
+labels:
+  - fit-issue
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what you printed and where it did not fit. A photo of the problem helps.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: Corne
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: Variant
+      placeholder: Low profile
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The file name or label shown on the variant page.
+      placeholder: Case, left half
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+      placeholder: Prusa MK4
+    validations:
+      required: true
+  - type: input
+    id: nozzle
+    attributes:
+      label: Nozzle size
+      placeholder: 0.4 mm
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong
+      description: Say what you expected and what happened instead.
+      placeholder: The switch plate holes are too small for the switches I used.
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag photos into this issue after opening it, or paste links.
+    validations:
+      required: false

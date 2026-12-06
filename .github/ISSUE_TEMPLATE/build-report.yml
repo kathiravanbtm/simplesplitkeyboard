@@ -1,0 +1,76 @@
+name: Build report
+description: Tell us how a build went, including what fit and what did not.
+title: "[Build] "
+labels:
+  - build-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a build. Photos help most. Do not include private information.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Corne, Sofle, Lily58 or another model.
+      placeholder: Corne
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: Variant
+      description: Tented, minimum filament, low profile, high profile or another variant.
+      placeholder: Tented
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+      placeholder: Prusa MK4
+    validations:
+      required: true
+  - type: input
+    id: filament
+    attributes:
+      label: Filament
+      placeholder: PLA
+    validations:
+      required: true
+  - type: input
+    id: nozzle
+    attributes:
+      label: Nozzle size
+      placeholder: 0.4 mm
+    validations:
+      required: true
+  - type: input
+    id: layer-height
+    attributes:
+      label: Layer height
+      placeholder: 0.2 mm
+    validations:
+      required: true
+  - type: input
+    id: slicer
+    attributes:
+      label: Slicer
+      placeholder: PrusaSlicer 2.7
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What fit, what did not, and anything you changed.
+      placeholder: The case halves fit together. The plate needed light filing at the switch cutouts.
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag photos into this issue after opening it, or paste links.
+    validations:
+      required: false
