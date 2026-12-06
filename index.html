@@ -7,28 +7,44 @@
   <meta name="description" content="A guide to handwired split keyboards and printable case and plate files for Corne, Sofle and Lily58.">
   <meta property="og:title" content="Simple Split Keyboard">
   <meta property="og:description" content="A guide to handwired split keyboards and printable case and plate files for Corne, Sofle and Lily58.">
+  <link rel="stylesheet" href="./assets/css/site.css">
 </head>
-<body>
-  <a href="#main">Skip to main content</a>
-  <header>
-    <a href="./">Simple Split Keyboard</a>
-    <nav aria-label="Main">
-      <a href="./" aria-current="page">Models</a>
-      <a href="./guide/">Guide</a>
-      <a href="./about/">About</a>
-      <a href="./credits/">Credits</a>
-      <a href="./support/">Support</a>
-      <a href="./feedback/">Feedback</a>
-    </nav>
-  </header>
+<body data-root="" data-page="home">
   <main id="main">
-    <h1>Simple Split Keyboard</h1>
-    <p>A guide to handwired split keyboards and printable case and plate files for Corne, Sofle and Lily58.</p>
-    <p>TODO(user)</p>
+    <section id="home-view" class="home">
+      <div class="home-header">
+        <h1 id="home-title">Simple Split Keyboard</h1>
+        <p class="lede">A guide to handwired split keyboards and printable case and plate files for Corne, Sofle and Lily58.</p>
+      </div>
+
+      <h2>Models</h2>
+      <div id="model-grid" class="model-grid"></div>
+
+      <section class="guide-entry" data-guide-entry aria-labelledby="guide-entry-title">
+        <h2 id="guide-entry-title">Guide</h2>
+        <ul data-guide-list></ul>
+      </section>
+
+      <div data-support-card-slot></div>
+    </section>
+
+    <section id="workspace-view" class="workspace" hidden>
+      <div class="workspace-sidebar">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Models and variants</button>
+        <aside id="sidebar" class="sidebar" aria-label="Models and variants">
+          <div class="sidebar-top">
+            <span>Models and variants</span>
+            <button id="sidebar-close" class="sidebar-close" type="button">Close</button>
+          </div>
+          <nav aria-label="Models and variants">
+            <ul id="sidebar-tree" class="sidebar-tree"></ul>
+          </nav>
+        </aside>
+      </div>
+      <div id="view" class="workspace-main"></div>
+    </section>
   </main>
-  <footer>
-    <p><a href="https://github.com/kathiravanbtm/simplesplitkeyboard">Repository</a> <a href="./support/">Support this project</a></p>
-    <p>Site code is MIT. Guide text and original designs are CC BY-NC 4.0. Third-party files keep their authors' licenses; see <a href="./credits/">Credits</a>.</p>
-  </footer>
+  <script type="module" src="./assets/js/shell.js"></script>
+  <script type="module" src="./assets/js/router.js"></script>
 </body>
 </html>
