@@ -1,0 +1,702 @@
+import {
+  site,
+  models,
+  emptyState,
+  isTodo,
+  mountSupportCards,
+  setPageTitle,
+  focusHeading,
+} from "./shell.js";
+
+const homeView = document.getElementById("home-view");
+const workspaceView = document.getElementById("workspace-view");
+const view = document.getElementById("view");
+const sidebar = document.getElementById("sidebar");
+const sidebarTree = document.getElementById("sidebar-tree");
+const sidebarToggle = document.getElementById("sidebar-toggle");
+const sidebarClose = document.getElementById("sidebar-close");
+const modelGrid = document.getElementById("model-grid");
+
+const STATUS_LABELS = {
+  tested_by_me: "Tested by the owner",
+  community_tested: "Community tested",
+  untested: "Untested",
+  wanted: "Wanted",
+};
+
+const SIDE_LABELS = {
+  left: "Left",
+  right: "Right",
+  both: "Both",
+};
+
+function paragraph(text, className = "") {
+  const element = document.createElement("p");
+  if (className) {
+    element.className = className;
+  }
+  element.textContent = text;
+  return element;
+}
+
+function statusBadge(status) {
+  const badge = document.createElement("span");
+  badge.className = `status-badge status-${status}`;
+  const mark = document.createElement("span");
+  mark.className = "status-mark";
+  mark.setAttribute("aria-hidden", "true");
+  badge.append(mark, document.createTextNode(STATUS_LABELS[status] || status));
+  return badge;
+}
+
+function issueUrl(template, title, label) {
+  if (!site?.repo) {
+    return null;
+  }
+  const params = new URLSearchParams({ template, title, labels: label });
+  return `https://github.com/${site.repo}/issues/new?${params.toString()}`;
+}
+
+function externalLink(href, text) {
+  if (isTodo(href)) {
+    return null;
+  }
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = text;
+  return link;
+}
+
+function inlineEmpty(text) {
+  const span = document.createElement("span");
+  span.className = "empty-inline";
+  span.textContent = text;
+  return span;
+}
+
+function renderModelGrid() {
+  modelGrid.replaceChildren();
+
+  if (models.length === 0) {
+    modelGrid.append(emptyState("No models are loaded."));
+    return;
+  }
+
+  for (const model of models) {
+    const tile = document.createElement("a");
+    tile.className = "model-tile";
+    tile.href = `#/${model.id}`;
+
+    const media = document.createElement("div");
+    media.className = "model-tile-media";
+
+    const placeholder = document.createElement("span");
+    placeholder.className = "model-tile-placeholder";
+    placeholder.textContent = model.name;
+    media.append(placeholder);
+
+    if (!isTodo(model.image)) {
+      const image = document.createElement("img");
+      image.alt = "";
+      image.loading = "lazy";
+      image.src = new URL(model.image, document.baseURI).href;
+      image.addEventListener("error", () => image.remove());
+      media.append(image);
+    }
+
+    const body = document.createElement("div");
+    body.className = "model-tile-body";
+
+    const name = document.createElement("span");
+    name.className = "model-tile-name";
+    name.textContent = model.name;
+
+    const keys = document.createElement("span");
+    keys.className = "model-tile-keys";
+    if (typeof model.keys === "number") {
+      keys.textContent = `${model.keys} keys`;
+    } else {
+      keys.textContent = "Key count not set";
+      keys.classList.add("empty-inline");
+    }
+
+    body.append(name, keys);
+    tile.append(media, body);
+    modelGrid.append(tile);
+  }
+}
+
+function renderSidebar(currentModelId = null, currentVariantId = null) {
+  sidebarTree.replaceChildren();
+
+  for (const model of models) {
+    const item = document.createElement("li");
+    item.className = "sidebar-model-item";
+
+    const modelLink = document.createElement("a");
+    modelLink.className = "sidebar-model";
+    modelLink.href = `#/${model.id}`;
+    modelLink.textContent = model.name;
+    if (model.id === currentModelId) {
+      modelLink.classList.add("current-model");
+    }
+    if (model.id === currentModelId && !currentVariantId) {
+      modelLink.setAttribute("aria-current", "page");
+    }
+    item.append(modelLink);
+
+    if (Array.isArray(model.variants) && model.variants.length > 0) {
+      const variants = document.createElement("ul");
+      variants.className = "sidebar-variants";
+
+      for (const variant of model.variants) {
+        const variantItem = document.createElement("li");
+        const variantLink = document.createElement("a");
+        variantLink.href = `#/${model.id}/${variant.id}`;
+        variantLink.textContent = variant.name;
+        if (model.id === currentModelId && variant.id === currentVariantId) {
+          variantLink.setAttribute("aria-current", "page");
+        }
+        variantItem.append(variantLink);
+        variants.append(variantItem);
+      }
+
+      item.append(variants);
+    }
+
+    sidebarTree.append(item);
+  }
+}
+
+function openDrawer() {
+  sidebar.classList.add("open");
+  sidebarToggle.setAttribute("aria-expanded", "true");
+  const firstLink = sidebar.querySelector("nav a");
+  if (firstLink) {
+    firstLink.focus();
+  }
+}
+
+function closeDrawer(returnFocus = true) {
+  const wasOpen = sidebar.classList.contains("open");
+  sidebar.classList.remove("open");
+  sidebarToggle.setAttribute("aria-expanded", "false");
+  if (
+    wasOpen &&
+    returnFocus &&
+    window.matchMedia("(max-width: 899px)").matches
+  ) {
+    sidebarToggle.focus();
+  }
+}
+
+function showHome() {
+  homeView.hidden = false;
+  workspaceView.hidden = true;
+}
+
+function showWorkspace() {
+  homeView.hidden = true;
+  workspaceView.hidden = false;
+}
+
+function renderHome(focus = false) {
+  showHome();
+  setPageTitle("");
+  if (focus) {
+    focusHeading(document.getElementById("home-title"));
+  }
+}
+
+function renderModelView(model) {
+  showWorkspace();
+  renderSidebar(model.id);
+
+  const article = document.createElement("article");
+  article.className = "model-view";
+
+  const heading = document.createElement("h1");
+  heading.textContent = model.name;
+  article.append(heading);
+
+  article.append(
+    isTodo(model.summary)
+      ? emptyState("Model summary is not written yet.")
+      : paragraph(model.summary, "lede"),
+  );
+
+  const variantsHeading = document.createElement("h2");
+  variantsHeading.textContent = "Variants";
+  article.append(variantsHeading);
+
+  if (!Array.isArray(model.variants) || model.variants.length === 0) {
+    article.append(emptyState("No variants are listed for this model."));
+  } else {
+    const grid = document.createElement("div");
+    grid.className = "variant-grid";
+
+    for (const variant of model.variants) {
+      const card = document.createElement("a");
+      card.className = "variant-card";
+      card.href = `#/${model.id}/${variant.id}`;
+
+      const top = document.createElement("div");
+      top.className = "variant-card-top";
+
+      const name = document.createElement("h3");
+      name.textContent = variant.name;
+      top.append(name, statusBadge(variant.status));
+      card.append(top);
+
+      card.append(
+        isTodo(variant.summary)
+          ? emptyState("Variant summary is not written yet.")
+          : paragraph(variant.summary, "variant-summary"),
+      );
+
+      grid.append(card);
+    }
+
+    article.append(grid);
+  }
+
+  view.replaceChildren(article);
+  setPageTitle(model.name);
+  focusHeading(heading);
+}
+
+function fileMeta(file) {
+  const side = SIDE_LABELS[file.side] || file.side || "Side not set";
+  const format = file.format ? file.format.toUpperCase() : "Format not set";
+  const size = Number.isFinite(file.size_kb)
+    ? `${file.size_kb} KB`
+    : "Size not set";
+  return `${side}, ${format}, ${size}`;
+}
+
+function fileCredit(file) {
+  const credit = document.createElement("p");
+  credit.className = "file-credit";
+  credit.append(document.createTextNode("By "));
+
+  const authorLink = externalLink(file.author_url, file.author);
+  if (isTodo(file.author)) {
+    credit.append(inlineEmpty("Author not added yet"));
+  } else if (authorLink) {
+    credit.append(authorLink);
+  } else {
+    credit.append(document.createTextNode(file.author));
+  }
+
+  credit.append(document.createTextNode(". License: "));
+  const licenseLink = externalLink(file.license_url, file.license);
+  if (isTodo(file.license)) {
+    credit.append(inlineEmpty("License not added yet"));
+  } else if (licenseLink) {
+    credit.append(licenseLink);
+  } else {
+    credit.append(document.createTextNode(file.license));
+  }
+
+  credit.append(document.createTextNode(". "));
+  const sourceLink = externalLink(file.source_url, "Original source");
+  if (sourceLink) {
+    credit.append(sourceLink);
+  } else {
+    credit.append(inlineEmpty("Source not added yet"));
+  }
+
+  credit.append(
+    document.createTextNode(
+      file.hosted
+        ? ". Hosted copy."
+        : ". Linked to the original listing.",
+    ),
+  );
+  return credit;
+}
+
+function renderFile(file, selectedFileId) {
+  const item = document.createElement("li");
+  item.className = "file-item";
+  if (file.id === selectedFileId) {
+    item.classList.add("is-selected");
+    item.setAttribute("aria-current", "true");
+  }
+
+  const top = document.createElement("div");
+  top.className = "file-top";
+
+  const label = document.createElement("span");
+  label.className = "file-name";
+  const fileLink = externalLink(file.url, file.label);
+  if (fileLink) {
+    label.append(fileLink);
+  } else {
+    label.textContent = file.label;
+  }
+
+  const meta = document.createElement("span");
+  meta.className = "file-meta";
+  meta.textContent = fileMeta(file);
+
+  top.append(label, meta);
+  item.append(top, fileCredit(file));
+  return item;
+}
+
+function renderFiles(variant, selectedFileId) {
+  const section = document.createElement("section");
+  section.className = "variant-section";
+  const heading = document.createElement("h2");
+  heading.textContent = "Files";
+  section.append(heading);
+
+  if (!Array.isArray(variant.files) || variant.files.length === 0) {
+    section.append(emptyState("No files are listed for this variant yet."));
+    return section;
+  }
+
+  const groups = [
+    ["case", "Case"],
+    ["plate", "Plate"],
+    ["other", "Other"],
+  ];
+
+  for (const [role, label] of groups) {
+    const files = variant.files.filter((file) => file.role === role);
+    if (files.length === 0) {
+      continue;
+    }
+
+    const groupHeading = document.createElement("h3");
+    groupHeading.textContent = label;
+    const list = document.createElement("ul");
+    list.className = "file-list";
+
+    for (const file of files) {
+      list.append(renderFile(file, selectedFileId));
+    }
+
+    section.append(groupHeading, list);
+  }
+
+  return section;
+}
+
+function humanize(key) {
+  const text = key.replaceAll("_", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function renderPrint(variant) {
+  const section = document.createElement("section");
+  section.className = "variant-section";
+  const heading = document.createElement("h2");
+  heading.textContent = "Print settings";
+  section.append(heading);
+
+  const print = variant.print;
+  if (!print || Object.keys(print).length === 0) {
+    section.append(emptyState("Print settings are not added yet."));
+    return section;
+  }
+
+  const list = document.createElement("dl");
+  list.className = "detail-list";
+
+  for (const [key, value] of Object.entries(print)) {
+    if (key === "source" || key === "tested") {
+      continue;
+    }
+    const term = document.createElement("dt");
+    term.textContent = humanize(key);
+    const description = document.createElement("dd");
+    description.textContent = String(value);
+    list.append(term, description);
+  }
+
+  if (print.source) {
+    const term = document.createElement("dt");
+    term.textContent = "Source";
+    const description = document.createElement("dd");
+    const sourceLink = externalLink(print.source, print.source);
+    if (sourceLink) {
+      description.append(sourceLink);
+    } else {
+      description.textContent = String(print.source);
+    }
+    list.append(term, description);
+  }
+
+  if (typeof print.tested === "boolean") {
+    const term = document.createElement("dt");
+    term.textContent = "Tested";
+    const description = document.createElement("dd");
+    description.textContent = print.tested ? "Yes" : "No";
+    list.append(term, description);
+  }
+
+  section.append(list);
+  return section;
+}
+
+function renderBom(variant) {
+  const section = document.createElement("section");
+  section.className = "variant-section";
+  const heading = document.createElement("h2");
+  heading.textContent = "Bill of materials";
+  section.append(heading);
+
+  if (!Array.isArray(variant.bom) || variant.bom.length === 0) {
+    section.append(emptyState("Bill of materials is not added yet."));
+    return section;
+  }
+
+  const list = document.createElement("ul");
+  list.className = "bom-list";
+
+  for (const item of variant.bom) {
+    const entry = document.createElement("li");
+    if (typeof item === "string") {
+      entry.textContent = item;
+    } else {
+      const label = item.label || item.name || item.part || "Item";
+      const quantity = item.qty || item.quantity;
+      const parts = [label];
+      if (quantity) {
+        parts.push(String(quantity));
+      }
+      if (item.note) {
+        parts.push(item.note);
+      }
+      entry.textContent = parts.join(", ");
+    }
+    list.append(entry);
+  }
+
+  section.append(list);
+  return section;
+}
+
+function renderActions(model, variant) {
+  const section = document.createElement("section");
+  section.className = "variant-section";
+  const heading = document.createElement("h2");
+  heading.textContent = "Report or request";
+  section.append(heading);
+
+  const actions = [
+    [
+      issueUrl(
+        "build-report.yml",
+        `[Build] ${model.name}, ${variant.name}`,
+        "build-report",
+      ),
+      "Report a build",
+    ],
+    [
+      issueUrl(
+        "fit-issue.yml",
+        `[Fit] ${model.name}, ${variant.name}`,
+        "fit-issue",
+      ),
+      "Report a fit issue",
+    ],
+    [
+      issueUrl(
+        "variant-request.yml",
+        `[Variant] ${model.name}, ${variant.name}`,
+        "variant-request",
+      ),
+      "Request a variant",
+    ],
+  ];
+
+  const configured = actions.filter(([href]) => href);
+  if (configured.length === 0) {
+    section.append(emptyState("Issue forms are not configured yet."));
+    return section;
+  }
+
+  const list = document.createElement("ul");
+  list.className = "action-links";
+  for (const [href, label] of configured) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    item.append(link);
+    list.append(item);
+  }
+
+  section.append(list);
+  return section;
+}
+
+function renderVariantView(model, variant, fileId) {
+  const selectedFile = fileId
+    ? variant.files?.find((file) => file.id === fileId)
+    : null;
+
+  if (fileId && !selectedFile) {
+    renderNotFound();
+    return;
+  }
+
+  showWorkspace();
+  renderSidebar(model.id, variant.id);
+
+  const article = document.createElement("article");
+  article.className = "variant-view";
+
+  const breadcrumb = document.createElement("p");
+  breadcrumb.className = "breadcrumb";
+  const modelLink = document.createElement("a");
+  modelLink.href = `#/${model.id}`;
+  modelLink.textContent = model.name;
+  breadcrumb.append(modelLink);
+
+  const heading = document.createElement("h1");
+  heading.textContent = variant.name;
+
+  const header = document.createElement("header");
+  header.className = "variant-header";
+  header.append(breadcrumb, heading);
+
+  const meta = document.createElement("div");
+  meta.className = "variant-header-meta";
+  meta.append(statusBadge(variant.status));
+  if (!isTodo(variant.switches)) {
+    const switches = document.createElement("span");
+    switches.className = "variant-switches";
+    switches.textContent = `${variant.switches === "choc" ? "Choc" : "MX"} switches`;
+    meta.append(switches);
+  }
+  header.append(meta);
+
+  header.append(
+    isTodo(variant.summary)
+      ? emptyState("Variant summary is not written yet.")
+      : paragraph(variant.summary, "lede"),
+  );
+
+  article.append(header);
+  article.append(renderFiles(variant, fileId));
+  article.append(renderPrint(variant));
+  article.append(renderBom(variant));
+  article.append(renderActions(model, variant));
+
+  const supportSlot = document.createElement("div");
+  supportSlot.dataset.supportCardSlot = "";
+  article.append(supportSlot);
+
+  view.replaceChildren(article);
+  mountSupportCards();
+  setPageTitle(`${variant.name}, ${model.name}`);
+  focusHeading(heading);
+}
+
+function renderNotFound() {
+  showWorkspace();
+  renderSidebar();
+
+  const article = document.createElement("article");
+  article.className = "reading narrow";
+  const heading = document.createElement("h1");
+  heading.textContent = "Not found";
+  article.append(
+    heading,
+    paragraph("That model or variant does not exist."),
+  );
+
+  const link = document.createElement("a");
+  link.href = "#/";
+  link.textContent = "Back to the model list";
+  article.append(link);
+
+  view.replaceChildren(article);
+  setPageTitle("Not found");
+  focusHeading(heading);
+}
+
+function parseRoute() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const parts = raw
+    .split("/")
+    .filter(Boolean)
+    .map((part) => decodeURIComponent(part));
+  return {
+    modelId: parts[0] || null,
+    variantId: parts[1] || null,
+    fileId: parts[2] || null,
+  };
+}
+
+function handleRoute(initial = false) {
+  const { modelId, variantId, fileId } = parseRoute();
+  closeDrawer(false);
+
+  if (!modelId) {
+    renderHome(!initial);
+    return;
+  }
+
+  const model = models.find((entry) => entry.id === modelId);
+  if (!model) {
+    renderNotFound();
+    return;
+  }
+
+  if (!variantId) {
+    renderModelView(model);
+    return;
+  }
+
+  const variant = model.variants?.find((entry) => entry.id === variantId);
+  if (!variant) {
+    renderNotFound();
+    return;
+  }
+
+  renderVariantView(model, variant, fileId);
+}
+
+renderModelGrid();
+
+if (sidebarToggle) {
+  sidebarToggle.addEventListener("click", () => {
+    if (sidebar.classList.contains("open")) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+}
+
+if (sidebarClose) {
+  sidebarClose.addEventListener("click", () => closeDrawer());
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeDrawer();
+  }
+});
+
+sidebarTree.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (link && window.matchMedia("(max-width: 899px)").matches) {
+    closeDrawer(false);
+  }
+});
+
+window.matchMedia("(max-width: 899px)").addEventListener("change", (event) => {
+  if (!event.matches) {
+    sidebar.classList.remove("open");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+window.addEventListener("hashchange", () => handleRoute(false));
+handleRoute(true);
