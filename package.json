@@ -1,0 +1,12 @@
+{
+  "name": "simplesplitkeyboard",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/test-validate.mjs",
+    "links": "node scripts/check-links.mjs",
+    "release": "node scripts/check-release.mjs",
+    "make-test-stl": "node scripts/make-test-stl.mjs"
+  }
+}

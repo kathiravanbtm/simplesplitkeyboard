@@ -1,0 +1,63 @@
+# Simple Split Keyboard
+
+A static site for building handwired split keyboards and finding printable case and plate files for Corne, Sofle and Lily58. Files are credited to their authors and linked to the original listing.
+
+## Run locally
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/.
+
+## Scripts
+
+- `npm run dev` starts the local server on port 8000.
+- `npm run validate` checks the site and model data.
+- `npm run test` runs the validator against deliberately broken samples.
+- `npm run links` checks file, author and license links. Added in the release milestone.
+- `npm run release` runs the release checks. Added in the release milestone.
+- `npm run make-test-stl` regenerates the test cube in data/dev/.
+
+Node scripts use only Node built-ins. There are no dependencies and no build step.
+
+## Layout
+
+Fixed pages are real HTML files. Model and variant views are hash routes inside `index.html`.
+
+```
+index.html
+404.html
+about/  guide/  credits/  support/  feedback/
+assets/css/  assets/js/  assets/img/  assets/vendor/
+content/guide/
+data/site.json  data/models/  data/dev/
+files/<model>/<variant>/
+scripts/
+```
+
+## Data and credit rules
+
+- Never invent file URLs, authors, licenses, key counts, dimensions, print settings, bills of materials, guide text, progress updates or supporter names.
+- Every file entry needs an author, a license and a source URL.
+- Third-party files are linked by default. A copy is hosted only when the owner has set `hosted`, `redistribution_ok` and `license_url` after reading the license.
+- Use the original listing as the source, never an aggregator such as Yeggi.
+
+## Licensing
+
+| File | License | Covers |
+| --- | --- | --- |
+| `LICENSE` | MIT | Code only: page HTML, `assets/css/`, `assets/js/`, `scripts/`, `package.json` |
+| `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content, `data/` descriptions, owner-made images and original designs |
+| `THIRD_PARTY.md` | Each library's own license | `assets/vendor/` |
+| Credits page | Each author's own license | Third-party files, shown per file |
+
+Third-party files keep their authors' licenses. The site's own licenses do not cover them, and do not cover the site name or logo.
+
+## Issue forms
+
+The four issue forms live in `.github/ISSUE_TEMPLATE/`. Variant pages link to them with a prefilled title and labels. Field-level prefill by input id is checked in a later milestone; if GitHub does not honour it, the links fall back to title and labels.
+
+## AI assistance
+
+AI assistance was used for parts of the build.
