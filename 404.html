@@ -11,41 +11,20 @@
       var baseElement = document.createElement("base");
       baseElement.href = base;
       document.head.appendChild(baseElement);
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var skip = document.getElementById("skip-link");
-        if (skip) {
-          skip.href = location.pathname + location.search + "#main";
-        }
-      });
     }());
   </script>
   <title>Page not found | Simple Split Keyboard</title>
   <meta name="description" content="The page you asked for does not exist. Try the home page or the model list.">
   <meta property="og:title" content="Page not found | Simple Split Keyboard">
   <meta property="og:description" content="The page you asked for does not exist. Try the home page or the model list.">
+  <link rel="stylesheet" href="./assets/css/site.css">
 </head>
-<body>
-  <a href="#main" id="skip-link">Skip to main content</a>
-  <header>
-    <a href="./">Simple Split Keyboard</a>
-    <nav aria-label="Main">
-      <a href="./">Models</a>
-      <a href="./guide/">Guide</a>
-      <a href="./about/">About</a>
-      <a href="./credits/">Credits</a>
-      <a href="./support/">Support</a>
-      <a href="./feedback/">Feedback</a>
-    </nav>
-  </header>
-  <main id="main">
+<body data-root="" data-page="not-found">
+  <main id="main" class="reading">
     <h1>Page not found</h1>
     <p>The page you asked for does not exist.</p>
     <p><a href="./">Go to the home page</a> or <a href="./#/">see the model list</a>.</p>
   </main>
-  <footer>
-    <p><a href="https://github.com/kathiravanbtm/simplesplitkeyboard">Repository</a> <a href="./support/">Support this project</a></p>
-    <p>Site code is MIT. Guide text and original designs are CC BY-NC 4.0. Third-party files keep their authors' licenses; see <a href="./credits/">Credits</a>.</p>
-  </footer>
+  <script type="module" src="./assets/js/shell.js"></script>
 </body>
 </html>
