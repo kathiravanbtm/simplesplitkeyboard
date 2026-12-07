@@ -255,6 +255,80 @@ img {
   margin: 0.2rem 0;
 }
 
+.guide-sections {
+  margin: 1.5rem 0 0;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.guide-sections h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.guide-sections ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.guide-sections li {
+  margin: 0.15rem 0;
+}
+
+.guide-section {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.guide-section h2 {
+  margin-top: 0;
+}
+
+.prose {
+  max-width: 70ch;
+}
+
+.prose h3 {
+  margin-top: 1.5rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+}
+
+.prose li {
+  margin: 0.25rem 0;
+}
+
+.prose pre {
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prose code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--rule);
+  text-align: left;
+}
+
 .reading {
   max-width: 70ch;
   margin: 0 auto;
@@ -642,6 +716,22 @@ img {
   border-bottom: 1px solid var(--rule);
 }
 
+.credit-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit-row {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.credit-file {
+  margin: 0;
+  font-weight: 600;
+}
+
 .file-list,
 .bom-list,
 .action-links {
@@ -724,6 +814,44 @@ img {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
+}
+
+.goal-block {
+  margin-top: 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.supporters {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.supporters li {
+  margin: 0.2rem 0;
+}
+
+.supporters img {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+#support-upi-content img {
+  display: block;
+  margin-top: 0.75rem;
 }
 
 .goal-bar {
