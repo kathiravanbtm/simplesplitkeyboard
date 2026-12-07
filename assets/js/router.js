@@ -846,10 +846,44 @@ if (sidebarClose) {
   sidebarClose.addEventListener("click", () => closeDrawer());
 }
 
+const DRAWER_FOCUSABLE = 'a[href], button:not([disabled])';
+
+function trapDrawerFocus(event) {
+  if (event.key !== "Tab" || !sidebar.classList.contains("open")) {
+    return;
+  }
+
+  const focusable = [...sidebar.querySelectorAll(DRAWER_FOCUSABLE)].filter(
+    (element) => element.offsetParent !== null,
+  );
+  if (focusable.length === 0) {
+    return;
+  }
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (!sidebar.contains(document.activeElement)) {
+    event.preventDefault();
+    first.focus();
+    return;
+  }
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeDrawer();
+    return;
   }
+  trapDrawerFocus(event);
 });
 
 sidebarTree.addEventListener("click", (event) => {
