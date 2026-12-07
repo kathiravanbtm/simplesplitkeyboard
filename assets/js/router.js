@@ -661,6 +661,11 @@ async function mountPreview(panel, file, request) {
 }
 
 function renderPreview(model, variant, selectedFile) {
+  const files = variant.files || [];
+  if (files.length === 0) {
+    return null;
+  }
+
   const section = document.createElement("section");
   section.className = "variant-preview";
   section.setAttribute("aria-label", "3D preview");
@@ -673,10 +678,8 @@ function renderPreview(model, variant, selectedFile) {
     mountPreview(panel, selectedFile, viewerRequest);
   } else if (selectedFile) {
     panel.append(emptyState("No file address is recorded for this file yet."));
-  } else if ((variant.files || []).length > 0) {
-    panel.append(emptyState("Choose a file below to preview it."));
   } else {
-    panel.append(emptyState("There is no file to preview."));
+    panel.append(emptyState("Choose a file below to preview it."));
   }
 
   section.append(panel);
@@ -737,7 +740,10 @@ function renderVariantView(model, variant, fileId) {
   );
 
   article.append(header);
-  article.append(renderPreview(model, variant, selectedFile));
+  const preview = renderPreview(model, variant, selectedFile);
+  if (preview) {
+    article.append(preview);
+  }
   article.append(renderFiles(variant, fileId));
   article.append(renderPrint(variant));
   article.append(renderBom(variant));
