@@ -37,6 +37,23 @@
           "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/scripts/make-test-stl.mjs",
           "redistribution_ok": false,
           "modified_by_us": false
+        },
+        {
+          "id": "broken-url",
+          "label": "Broken URL test",
+          "role": "other",
+          "side": "both",
+          "format": "stl",
+          "url": "data/dev/does-not-exist.stl",
+          "hosted": false,
+          "size_kb": 1.5,
+          "author": "scripts/make-test-stl.mjs",
+          "author_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/scripts/make-test-stl.mjs",
+          "license": "Test fixture, not a real file",
+          "license_url": "",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/scripts/make-test-stl.mjs",
+          "redistribution_ok": false,
+          "modified_by_us": false
         }
       ]
     }
