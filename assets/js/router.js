@@ -17,6 +17,15 @@ const sidebarToggle = document.getElementById("sidebar-toggle");
 const sidebarClose = document.getElementById("sidebar-close");
 const modelGrid = document.getElementById("model-grid");
 
+let activeViewer = null;
+let viewerRequest = 0;
+
+function destroyActiveViewer() {
+  viewerRequest += 1;
+  activeViewer?.destroy();
+  activeViewer = null;
+}
+
 const STATUS_LABELS = {
   tested_by_me: "Tested by the owner",
   community_tested: "Community tested",
@@ -201,6 +210,7 @@ function showWorkspace() {
 }
 
 function renderHome(focus = false) {
+  destroyActiveViewer();
   showHome();
   setPageTitle("");
   if (focus) {
@@ -209,6 +219,7 @@ function renderHome(focus = false) {
 }
 
 function renderModelView(model) {
+  destroyActiveViewer();
   showWorkspace();
   renderSidebar(model.id);
 
@@ -546,6 +557,137 @@ function renderActions(model, variant) {
   return section;
 }
 
+function canAutoLoad(file) {
+  if (window.matchMedia("(max-width: 899px)").matches) {
+    return false;
+  }
+  return Number.isFinite(file.size_kb) && file.size_kb <= 5000;
+}
+
+function chipMeta(file) {
+  const side = SIDE_LABELS[file.side] || "Side not set";
+  const size = Number.isFinite(file.size_kb) ? `${file.size_kb} KB` : "Size not set";
+  return `${side}, ${size}`;
+}
+
+function buildFileBar(model, variant, selectedFileId) {
+  const bar = document.createElement("div");
+  bar.className = "file-bar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Files for this variant");
+
+  const groups = [
+    ["case", "Case"],
+    ["plate", "Plate"],
+    ["other", "Other"],
+  ];
+
+  for (const [role, label] of groups) {
+    const files = (variant.files || []).filter((file) => file.role === role);
+    if (files.length === 0) {
+      continue;
+    }
+
+    const group = document.createElement("div");
+    group.className = "file-bar-group";
+
+    const groupLabel = document.createElement("span");
+    groupLabel.className = "file-bar-label";
+    groupLabel.textContent = label;
+    group.append(groupLabel);
+
+    const chips = document.createElement("div");
+    chips.className = "file-bar-chips";
+
+    for (const file of files) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "file-chip";
+      chip.setAttribute("aria-pressed", file.id === selectedFileId ? "true" : "false");
+      if (file.id === selectedFileId) {
+        chip.classList.add("is-selected");
+      }
+
+      if (isTodo(file.url)) {
+        chip.disabled = true;
+        chip.title = "No file address is recorded yet";
+      }
+
+      const name = document.createElement("span");
+      name.className = "file-chip-name";
+      name.textContent = file.label;
+
+      const meta = document.createElement("span");
+      meta.className = "file-chip-meta";
+      meta.textContent = chipMeta(file);
+
+      chip.append(name, meta);
+      chip.addEventListener("click", () => {
+        location.hash = `#/${model.id}/${variant.id}/${file.id}`;
+      });
+      chips.append(chip);
+    }
+
+    group.append(chips);
+    bar.append(group);
+  }
+
+  return bar;
+}
+
+async function mountPreview(panel, file, request) {
+  try {
+    const { mountViewer } = await import("./viewer.js");
+    if (request !== viewerRequest) {
+      return;
+    }
+    activeViewer = mountViewer(
+      panel,
+      { ...file, url: new URL(file.url, document.baseURI).href },
+      {
+        autoLoad: canAutoLoad(file),
+        sourceUrl: isTodo(file.source_url) ? "" : file.source_url,
+      },
+    );
+  } catch (error) {
+    console.error(error);
+    if (request !== viewerRequest) {
+      return;
+    }
+    panel.replaceChildren(
+      emptyState("The preview could not load because the viewer files are unavailable."),
+    );
+  }
+}
+
+function renderPreview(model, variant, selectedFile) {
+  const section = document.createElement("section");
+  section.className = "variant-preview";
+  section.setAttribute("aria-label", "3D preview");
+
+  const panel = document.createElement("div");
+  panel.className = "viewer-panel";
+
+  if (selectedFile && !isTodo(selectedFile.url)) {
+    panel.append(emptyState("The 3D preview is loading."));
+    mountPreview(panel, selectedFile, viewerRequest);
+  } else if (selectedFile) {
+    panel.append(emptyState("No file address is recorded for this file yet."));
+  } else if ((variant.files || []).length > 0) {
+    panel.append(emptyState("Choose a file below to preview it."));
+  } else {
+    panel.append(emptyState("There is no file to preview."));
+  }
+
+  section.append(panel);
+
+  if ((variant.files || []).length > 0) {
+    section.append(buildFileBar(model, variant, selectedFile?.id || null));
+  }
+
+  return section;
+}
+
 function renderVariantView(model, variant, fileId) {
   const selectedFile = fileId
     ? variant.files?.find((file) => file.id === fileId)
@@ -556,6 +698,7 @@ function renderVariantView(model, variant, fileId) {
     return;
   }
 
+  destroyActiveViewer();
   showWorkspace();
   renderSidebar(model.id, variant.id);
 
@@ -594,6 +737,7 @@ function renderVariantView(model, variant, fileId) {
   );
 
   article.append(header);
+  article.append(renderPreview(model, variant, selectedFile));
   article.append(renderFiles(variant, fileId));
   article.append(renderPrint(variant));
   article.append(renderBom(variant));
@@ -610,6 +754,7 @@ function renderVariantView(model, variant, fileId) {
 }
 
 function renderNotFound() {
+  destroyActiveViewer();
   showWorkspace();
   renderSidebar();
 
