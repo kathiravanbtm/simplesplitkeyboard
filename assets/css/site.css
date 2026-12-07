@@ -348,9 +348,12 @@ img {
   min-width: 0;
 }
 
-.model-view,
-.variant-view {
+.model-view {
   max-width: 900px;
+}
+
+.variant-view {
+  max-width: none;
 }
 
 .variant-grid {
@@ -421,9 +424,13 @@ img {
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 
-.variant-header {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--rule);
+.variant-title {
+  padding-bottom: 0.75rem;
+}
+
+.variant-details {
+  max-width: 70ch;
+  padding-top: 1.5rem;
 }
 
 .breadcrumb {
@@ -554,8 +561,14 @@ img {
 }
 
 .viewer-alt {
-  padding-top: 0;
-  padding-bottom: 0.6rem;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .file-bar {
@@ -782,6 +795,52 @@ img {
 
 .site-footer p {
   margin: 0.25rem 0;
+}
+
+@media (min-width: 900px) {
+  .variant-view {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .variant-preview {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 10.5rem);
+    height: calc(100svh - 10.5rem);
+    min-height: 430px;
+    margin-top: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .variant-preview .viewer-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .variant-preview .viewer-stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .variant-preview .file-bar {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 0.55rem 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .variant-details {
+    padding-top: 2rem;
+  }
 }
 
 @media (max-width: 899px) {
