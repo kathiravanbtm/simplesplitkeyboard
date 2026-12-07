@@ -5,14 +5,20 @@ A static site for building handwired split keyboards and finding printable case 
 ## Run locally
 
 ```sh
-python3 -m http.server 8000
+npm run dev
 ```
 
-Open http://localhost:8000/.
+Open http://localhost:8000/. The dev server sends `Cache-Control: no-cache`, so
+a normal refresh always shows your latest edits. Pass a port to run elsewhere:
+`node scripts/dev-server.mjs 8123`.
+
+The plain `python3 -m http.server 8000` works too, but the browser may serve a
+cached copy of a changed JSON or JS file; hard refresh (Ctrl+Shift+R) if an edit
+does not appear.
 
 ## Scripts
 
-- `npm run dev` starts the local server on port 8000.
+- `npm run dev` starts the local server on port 8000 with no-cache headers.
 - `npm run validate` checks the site and model data.
 - `npm run test` runs the validator against deliberately broken samples.
 - `npm run links` checks every source, license and author link in the production data, plus the sponsor link.
