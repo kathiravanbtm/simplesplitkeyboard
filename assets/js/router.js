@@ -718,9 +718,9 @@ function renderVariantView(model, variant, fileId) {
   const heading = document.createElement("h1");
   heading.textContent = variant.name;
 
-  const header = document.createElement("header");
-  header.className = "variant-header";
-  header.append(breadcrumb, heading);
+  const title = document.createElement("header");
+  title.className = "variant-title";
+  title.append(breadcrumb, heading);
 
   const meta = document.createElement("div");
   meta.className = "variant-header-meta";
@@ -731,27 +731,32 @@ function renderVariantView(model, variant, fileId) {
     switches.textContent = `${variant.switches === "choc" ? "Choc" : "MX"} switches`;
     meta.append(switches);
   }
-  header.append(meta);
 
-  header.append(
+  const details = document.createElement("div");
+  details.className = "variant-details";
+  details.append(meta);
+  details.append(
     isTodo(variant.summary)
       ? emptyState("Variant summary is not written yet.")
       : paragraph(variant.summary, "lede"),
   );
 
-  article.append(header);
+  article.append(title);
   const preview = renderPreview(model, variant, selectedFile);
   if (preview) {
     article.append(preview);
   }
-  article.append(renderFiles(variant, fileId));
-  article.append(renderPrint(variant));
-  article.append(renderBom(variant));
-  article.append(renderActions(model, variant));
+
+  details.append(renderFiles(variant, fileId));
+  details.append(renderPrint(variant));
+  details.append(renderBom(variant));
+  details.append(renderActions(model, variant));
 
   const supportSlot = document.createElement("div");
   supportSlot.dataset.supportCardSlot = "";
-  article.append(supportSlot);
+  details.append(supportSlot);
+
+  article.append(details);
 
   view.replaceChildren(article);
   mountSupportCards();
