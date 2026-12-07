@@ -15,11 +15,13 @@ Open http://localhost:8000/.
 - `npm run dev` starts the local server on port 8000.
 - `npm run validate` checks the site and model data.
 - `npm run test` runs the validator against deliberately broken samples.
-- `npm run links` checks file, author and license links. Added in the release milestone.
-- `npm run release` runs the release checks. Added in the release milestone.
+- `npm run links` checks every source, license and author link in the production data, plus the sponsor link.
+- `npm run release` fails on leftover placeholders, dev fixture references, an incomplete About page, or a fixed page without a title, description or h1.
 - `npm run make-test-stl` regenerates the test cube in data/dev/.
 
 Node scripts use only Node built-ins. There are no dependencies and no build step.
+
+Before deploying, work through `RELEASE_CHECKLIST.md`. It covers the four local checks, the one-time GitHub Pages setup and the post-deploy checks.
 
 ## Layout
 
