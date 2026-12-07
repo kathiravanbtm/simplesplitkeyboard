@@ -243,6 +243,7 @@ Subject: a hobbyist workshop tool where people compare and download files. The w
 - **Palette.** Light: `--bg #F6F7F8`, `--surface #FFFFFF`, `--ink #1A1F24`, `--muted #5A6670`, `--rule #D3D9DE`, `--accent #0B6E8E`. Dark, under `prefers-color-scheme`: `--bg #14181B`, `--surface #1B2024`, `--ink #E8ECEF`, `--muted #9AA7B0`, `--rule #2D353B`, `--accent #5BB6D4`. Status badges use text plus a shape, never colour alone.
 - **Type.** `system-ui` sans for everything, 17px body, line-height 1.6, line length at most 70ch, weights 400 and 600. A monospace face only for file names, sizes, dimensions and print numbers.
 - **Shape.** One border radius (4px) everywhere. 1px rules for structure. No shadows.
+- CSS stays minimal: browser defaults first, no decorative styling, and every rule must serve layout, readability, contrast or focus.
 - **Page layout.** Fixed pages (About, Guide, Credits, Support, Feedback) share one reading layout: a single column at most 70ch wide, a clear `<h1>`, a one-line intro, then sections with `<h2>`. Consistent spacing, so each page looks like part of one site.
 - **Home.** The first screen is the sentence and the model grid. Grid tiles are equal-ratio image tiles with the name and key count beneath.
 - **Placeholders.** Until the owner supplies `assets/img/<model>.webp` (at most 120 KB, 4:3), show a flat tinted box with the model name set in type. No stock art, no generated imagery.
