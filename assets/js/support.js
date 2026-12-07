@@ -90,7 +90,6 @@ function renderSponsor() {
     return;
   }
   const link = document.createElement("a");
-  link.className = "button";
   link.href = site.sponsor_url;
   link.textContent = "Sponsor on GitHub";
   sponsorHost.append(link);
