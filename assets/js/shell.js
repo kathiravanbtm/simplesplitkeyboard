@@ -190,7 +190,39 @@ function createHeader() {
     nav.append(link);
   }
 
-  inner.append(brand, nav);
+  const themeToggle = document.createElement("button");
+  themeToggle.type = "button";
+  themeToggle.className = "theme-toggle";
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme || "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem("simplesplitkeyboard-theme", theme);
+    } catch (error) {
+      console.error("Could not save the theme preference.", error);
+    }
+  }
+
+  function updateThemeToggle() {
+    const theme = currentTheme();
+    const targetTheme = theme === "dark" ? "light" : "dark";
+    themeToggle.textContent = `Switch to ${targetTheme} mode`;
+    themeToggle.setAttribute("aria-label", `Switch to ${targetTheme} mode`);
+  }
+
+  themeToggle.addEventListener("click", () => {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    updateThemeToggle();
+  });
+
+  applyTheme(currentTheme());
+  updateThemeToggle();
+  inner.append(brand, nav, themeToggle);
   header.append(inner);
   return header;
 }
