@@ -285,6 +285,12 @@ main[tabindex="-1"]:focus {
   border-bottom: 1px solid var(--rule);
 }
 
+.viewer-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
 .viewer-stage {
   position: relative;
   height: 320px;

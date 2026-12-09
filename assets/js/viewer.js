@@ -30,7 +30,27 @@ export function mountViewer(host, file, options = {}) {
   reset.textContent = "Reset view";
   reset.disabled = true;
 
-  toolbar.append(meta, reset);
+  const views = document.createElement("div");
+  views.className = "viewer-views";
+  views.setAttribute("role", "group");
+  views.setAttribute("aria-label", "Set camera view");
+
+  const viewButtons = new Map();
+  for (const view of ["top", "bottom", "left", "right", "front", "back"]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "viewer-button";
+    button.textContent = view[0].toUpperCase() + view.slice(1);
+    button.setAttribute("aria-label", `${button.textContent} view`);
+    button.disabled = true;
+    button.addEventListener("click", () => {
+      sceneController?.setView(view);
+    });
+    viewButtons.set(view, button);
+    views.append(button);
+  }
+
+  toolbar.append(meta, reset, views);
 
   const stage = document.createElement("div");
   stage.className = "viewer-stage";
@@ -81,6 +101,9 @@ export function mountViewer(host, file, options = {}) {
     status.textContent = "The preview did not load.";
     loadButton.hidden = true;
     reset.disabled = true;
+    for (const button of viewButtons.values()) {
+      button.disabled = true;
+    }
     alternative.textContent = `The 3D preview of ${file.label} did not load.`;
   }
 
@@ -93,7 +116,7 @@ export function mountViewer(host, file, options = {}) {
     placeholder.replaceChildren(createMessage("viewer-hint", "Loading preview..."));
     status.textContent = "Loading preview.";
 
-    import("./viewer-scene.js")
+    import("./viewer-scene.js?v=2")
       .then(({ createScene }) => {
         if (disposed) {
           return;
@@ -110,6 +133,9 @@ export function mountViewer(host, file, options = {}) {
             alternative.textContent = `3D preview of ${file.label}. Dimensions ${size.x} by ${size.y} by ${size.z} millimetres. Drag to orbit, scroll to zoom.`;
             status.textContent = "Preview loaded.";
             reset.disabled = false;
+            for (const button of viewButtons.values()) {
+              button.disabled = false;
+            }
           },
           onError(message) {
             fail(message);

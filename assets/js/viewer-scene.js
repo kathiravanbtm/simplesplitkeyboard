@@ -43,7 +43,55 @@ export function createScene({ stage, file, onLoaded, onError }) {
       return;
     }
     camera.position.copy(initialView.position);
+    camera.up.copy(initialView.up);
     controls.target.copy(initialView.target);
+    camera.updateProjectionMatrix();
+    controls.update();
+    render();
+  }
+
+  function setView(view) {
+    if (!camera || !controls || !initialView) {
+      return;
+    }
+
+    const orientations = {
+      top: {
+        direction: new THREE.Vector3(0, 1, 0),
+        up: new THREE.Vector3(0, 0, -1),
+      },
+      bottom: {
+        direction: new THREE.Vector3(0, -1, 0),
+        up: new THREE.Vector3(0, 0, 1),
+      },
+      left: {
+        direction: new THREE.Vector3(-1, 0, 0),
+        up: new THREE.Vector3(0, 1, 0),
+      },
+      right: {
+        direction: new THREE.Vector3(1, 0, 0),
+        up: new THREE.Vector3(0, 1, 0),
+      },
+      front: {
+        direction: new THREE.Vector3(0, 0, 1),
+        up: new THREE.Vector3(0, 1, 0),
+      },
+      back: {
+        direction: new THREE.Vector3(0, 0, -1),
+        up: new THREE.Vector3(0, 1, 0),
+      },
+    };
+    const orientation = orientations[view];
+    if (!orientation) {
+      return;
+    }
+
+    camera.position
+      .copy(initialView.target)
+      .addScaledVector(orientation.direction, initialView.position.distanceTo(initialView.target));
+    camera.up.copy(orientation.up);
+    controls.target.copy(initialView.target);
+    camera.lookAt(controls.target);
     camera.updateProjectionMatrix();
     controls.update();
     render();
@@ -113,6 +161,7 @@ export function createScene({ stage, file, onLoaded, onError }) {
 
       initialView = {
         position: camera.position.clone(),
+        up: camera.up.clone(),
         target: controls.target.clone(),
       };
 
@@ -150,6 +199,7 @@ export function createScene({ stage, file, onLoaded, onError }) {
 
   return {
     reset,
+    setView,
     destroy() {
       disposed = true;
       observer?.disconnect();
