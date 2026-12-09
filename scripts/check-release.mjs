@@ -60,7 +60,7 @@ function walk(dir, extensions, skipDirs = []) {
 function checkPlaceholders() {
   const files = [
     ...walk("content", [".md", ".json"]),
-    ...walk("data", [".json"], ["data/dev"]),
+    ...walk("data", [".json"]),
     ...FIXED_PAGES,
   ];
 

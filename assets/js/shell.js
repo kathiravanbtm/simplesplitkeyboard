@@ -1,5 +1,4 @@
 const root = document.body.dataset.root ?? "";
-export const isDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
 export function url(target) {
   return new URL(root + target, document.baseURI).href;
@@ -47,15 +46,7 @@ export const models = await (async () => {
     }),
   );
 
-  const list = loaded.filter(Boolean);
-  if (isDev) {
-    try {
-      list.push(await fetchJson("data/dev/model.json"));
-    } catch (error) {
-      console.error(error);
-    }
-  }
-  return list;
+  return loaded.filter(Boolean);
 })();
 
 export const paths = {

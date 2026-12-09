@@ -11,7 +11,7 @@ const STATUSES = new Set(["tested_by_me", "community_tested", "untested", "wante
 const ROLES = new Set(["case", "plate", "other"]);
 const SIDES = new Set(["left", "right", "both"]);
 const FORMATS = new Set(["stl", "step", "3mf"]);
-const FIXED_PAGE_NAMES = new Set(["about", "guide", "credits", "support", "feedback", "dev"]);
+const FIXED_PAGE_NAMES = new Set(["about", "guide", "credits", "support", "feedback"]);
 const YEGGI_HOSTS = new Set(["yeggi.com", "www.yeggi.com"]);
 
 const SITE_KEYS = [
