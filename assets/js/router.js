@@ -122,7 +122,7 @@ function renderModelGrid() {
 
     const keys = document.createElement("span");
     keys.className = "model-tile-keys";
-    if (typeof model.keys === "number") {
+    if (typeof model.keys === "number" || typeof model.keys === "string") {
       keys.textContent = `${model.keys} keys`;
     } else {
       keys.textContent = "Key count not set";
@@ -251,6 +251,24 @@ function renderModelView(model) {
       card.className = "variant-card";
       card.href = `#/${model.id}/${variant.id}`;
 
+      const media = document.createElement("div");
+      media.className = "variant-card-media";
+      const placeholder = document.createElement("span");
+      placeholder.className = "variant-card-placeholder";
+      placeholder.textContent = variant.name;
+      media.append(placeholder);
+
+      if (!isTodo(variant.image)) {
+        const image = document.createElement("img");
+        image.alt = "";
+        image.loading = "lazy";
+        image.src = new URL(variant.image, document.baseURI).href;
+        image.addEventListener("error", () => image.remove());
+        media.append(image);
+      }
+
+      card.append(media);
+
       const top = document.createElement("div");
       top.className = "variant-card-top";
 
@@ -340,8 +358,14 @@ function renderFile(file, selectedFileId) {
 
   const label = document.createElement("span");
   label.className = "file-name";
-  const fileLink = externalLink(file.url, file.label);
+  const fileLink = externalLink(
+    file.url,
+    file.hosted ? `Download ${file.label}` : file.label,
+  );
   if (fileLink) {
+    if (file.hosted) {
+      fileLink.setAttribute("download", "");
+    }
     label.append(fileLink);
   } else {
     label.textContent = file.label;
@@ -558,10 +582,11 @@ function renderActions(model, variant) {
 }
 
 function canAutoLoad(file) {
-  if (window.matchMedia("(max-width: 899px)").matches) {
-    return false;
-  }
-  return Number.isFinite(file.size_kb) && file.size_kb <= 5000;
+  return (
+    file.format === "stl" &&
+    Number.isFinite(file.size_kb) &&
+    file.size_kb <= 5000
+  );
 }
 
 function chipMeta(file) {
@@ -694,7 +719,7 @@ function renderPreview(model, variant, selectedFile) {
 function renderVariantView(model, variant, fileId) {
   const selectedFile = fileId
     ? variant.files?.find((file) => file.id === fileId)
-    : null;
+    : variant.files?.find((file) => file.format === "stl");
 
   if (fileId && !selectedFile) {
     renderNotFound();
