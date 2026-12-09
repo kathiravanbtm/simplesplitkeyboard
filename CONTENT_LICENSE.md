@@ -1,4 +1,4 @@
-This license covers only the owner's written content: content/, the About, Support and other page copy, data/ descriptions, images made by the owner in assets/img/, and any original designs the owner hosts in files/.
+This license covers only the owner's written content in content/ and the About, Support and other page copy, data/ descriptions, and owner-made images in assets/img/. It does not cover files/corne/Corne_case_tented.stl, files/corne/minimumfilament.stl, files/corne/lowprofile.stl or files/corne/standard.stl, which are individually licensed under MIT as shown on the Credits page.
 
 The owner's content is licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
 

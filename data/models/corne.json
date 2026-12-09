@@ -1,59 +1,135 @@
 {
   "id": "corne",
   "name": "Corne",
-  "summary": "TODO(user)",
-  "keys": null,
-  "image": "assets/img/corne.webp",
+  "summary": "an open-source, split ergonomic mechanical keyboard designed by foostan.",
+  "keys": "42 or 36",
+  "image": "assets/img/corne/corne.webp",
   "origin": {
-    "name": "TODO(user)",
-    "url": "TODO(user)",
-    "license": "TODO(user)"
+    "name": "foostan",
+    "url": "https://github.com/foostan/corne",
+    "license": "MIT"
   },
-  "handwired_notes": "TODO(user)",
+  "handwired_notes": "Corne has 42-key and 36-key configurations. Confirm the STL's intended layout before building; a handwired build needs a PCB-independent plate and enough wiring clearance.",
   "variants": [
     {
       "id": "tented",
-      "name": "Tented",
+      "name": "Tented_Mx",
       "kind": "tented",
       "switches": "mx",
-      "status": "wanted",
-      "summary": "TODO(user)",
+      "status": "untested",
+      "summary": "",
       "bom": [],
+      "image": "assets/img/corne/tented_corne.jpeg",
       "print": null,
-      "files": []
+      "files": [
+        {
+          "id": "tented-case-left",
+          "label": "Corne_case_tented.stl",
+          "role": "case",
+          "side": "left",
+          "format": "stl",
+          "url": "files/corne/Corne_case_tented.stl",
+          "hosted": true,
+          "size_kb": 442.9,
+          "author": "kathiravanbtm",
+          "author_url": "https://github.com/kathiravanbtm",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/Corne_case_tented.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
     },
     {
       "id": "minimum-filament",
-      "name": "Minimum filament",
+      "name": "Minimum filament mx",
       "kind": "minimum-filament",
       "switches": "mx",
-      "status": "wanted",
-      "summary": "TODO(user)",
+      "status": "untested",
+      "summary": "",
       "bom": [],
+      "image": "assets/img/corne/minimumfilament_corne.jpeg",
       "print": null,
-      "files": []
+      "files": [
+        {
+          "id": "minimum-filament-case-left",
+          "label": "minimumfilament.stl",
+          "role": "case",
+          "side": "left",
+          "format": "stl",
+          "url": "files/corne/minimumfilament.stl",
+          "hosted": true,
+          "size_kb": 532.1,
+          "author": "kathiravanbtm",
+          "author_url": "https://github.com/kathiravanbtm",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/minimumfilament.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
     },
     {
       "id": "low-profile",
       "name": "Low profile",
       "kind": "low-profile",
       "switches": "mx",
-      "status": "wanted",
-      "summary": "TODO(user)",
+      "status": "untested",
+      "summary": "",
       "bom": [],
+      "image": "assets/img/corne/lowprofile_corne.jpeg",
       "print": null,
-      "files": []
+      "files": [
+        {
+          "id": "low-profile-case-left",
+          "label": "lowprofile.stl",
+          "role": "case",
+          "side": "left",
+          "format": "stl",
+          "url": "files/corne/lowprofile.stl",
+          "hosted": true,
+          "size_kb": 282.7,
+          "author": "kathiravanbtm",
+          "author_url": "https://github.com/kathiravanbtm",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/lowprofile.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
     },
     {
       "id": "high-profile",
-      "name": "High profile",
+      "name": "High profile Mx",
       "kind": "high-profile",
       "switches": "mx",
-      "status": "wanted",
-      "summary": "TODO(user)",
+      "status": "untested",
+      "summary": "",
       "bom": [],
+      "image": "assets/img/corne/standard_corne.jpeg",
       "print": null,
-      "files": []
+      "files": [
+        {
+          "id": "high-profile-case-left",
+          "label": "standard.stl",
+          "role": "case",
+          "side": "left",
+          "format": "stl",
+          "url": "files/corne/standard.stl",
+          "hosted": true,
+          "size_kb": 214.3,
+          "author": "kathiravanbtm",
+          "author_url": "https://github.com/kathiravanbtm",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/standard.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
     }
   ]
 }
