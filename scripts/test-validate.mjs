@@ -128,6 +128,12 @@ const cases = [
     },
   },
   {
+    name: "invalid key count",
+    mutate(fixture) {
+      fixture.models[0].keys = 0;
+    },
+  },
+  {
     name: "file missing author",
     mutate(fixture) {
       delete fixture.models[0].variants[0].files[0].author;
@@ -261,6 +267,17 @@ try {
     console.error("FAIL - missing model image did not produce a warning");
   } else {
     console.log("ok - missing model image is a warning");
+  }
+
+  const variantImageFixture = baseFixture();
+  variantImageFixture.models[0].variants[0].image = "assets/img/variant.webp";
+  writeFixture(variantImageFixture);
+  const variantImageResult = validateProject(tmp);
+  if (!variantImageResult.warnings.some((warning) => warning.includes("variant image not found"))) {
+    failures += 1;
+    console.error("FAIL - missing variant image did not produce a warning");
+  } else {
+    console.log("ok - missing variant image is a warning");
   }
 
   for (const testCase of cases) {

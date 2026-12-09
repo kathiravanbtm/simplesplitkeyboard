@@ -160,7 +160,7 @@ function validateFile(file, where, root, errors) {
   }
 }
 
-function validateVariant(variant, where, root, errors) {
+function validateVariant(variant, where, root, errors, warnings) {
   if (!isObject(variant)) {
     errors.push(`${where}: variant must be an object`);
     return;
@@ -173,6 +173,11 @@ function validateVariant(variant, where, root, errors) {
   }
   if (!present(variant.name)) {
     errors.push(`${where}: missing name`);
+  }
+  if (present(variant.image) && variant.image !== "TODO(user)") {
+    if (!fs.existsSync(path.join(root, variant.image))) {
+      warnings.push(`${where}: variant image not found at ${variant.image}`);
+    }
   }
   if (present(variant.kind) && !KINDS.has(variant.kind)) {
     errors.push(`${where}: unknown kind "${variant.kind}"`);
@@ -239,6 +244,13 @@ function validateModel(model, expectedId, root, errors, warnings) {
   if (!present(model.name)) {
     errors.push(`${where}: missing name`);
   }
+  if (
+    model.keys !== null &&
+    !(typeof model.keys === "number" && Number.isFinite(model.keys) && model.keys > 0) &&
+    !(typeof model.keys === "string" && model.keys.trim() !== "")
+  ) {
+    errors.push(`${where}: keys must be a positive number, a non-empty label, or null`);
+  }
 
   if (present(model.image) && model.image !== "TODO(user)") {
     if (!fs.existsSync(path.join(root, model.image))) {
@@ -258,7 +270,7 @@ function validateModel(model, expectedId, root, errors, warnings) {
   const seenVariants = new Set();
   model.variants.forEach((variant, index) => {
     const variantWhere = `${where}.variants[${index}]`;
-    validateVariant(variant, variantWhere, root, errors);
+    validateVariant(variant, variantWhere, root, errors, warnings);
     if (isObject(variant) && present(variant.id)) {
       if (seenVariants.has(variant.id)) {
         errors.push(`${variantWhere}: duplicate variant id "${variant.id}"`);
