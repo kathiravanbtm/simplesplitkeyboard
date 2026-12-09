@@ -173,7 +173,6 @@ function createHeader() {
 
   const page = document.body.dataset.page || "";
   const items = [
-    ["home", "Models", paths.home],
     ["guide", "Guide", paths.guide],
     ["about", "About", paths.about],
     ["credits", "Credits", paths.credits],
