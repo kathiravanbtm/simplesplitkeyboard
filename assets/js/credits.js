@@ -1,4 +1,4 @@
-import { models, isTodo, emptyState } from "./shell.js";
+import { models, isTodo, emptyState } from "./shell.js?v=2";
 
 const filesHost = document.getElementById("credits-files");
 const librariesHost = document.getElementById("credits-libraries");

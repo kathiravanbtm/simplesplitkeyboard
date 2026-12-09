@@ -6,7 +6,7 @@ import {
   mountSupportCards,
   setPageTitle,
   focusHeading,
-} from "./shell.js";
+} from "./shell.js?v=2";
 
 const homeView = document.getElementById("home-view");
 const workspaceView = document.getElementById("workspace-view");
@@ -662,7 +662,7 @@ function buildFileBar(model, variant, selectedFileId) {
 
 async function mountPreview(panel, file, request) {
   try {
-    const { mountViewer } = await import("./viewer.js");
+    const { mountViewer } = await import("./viewer.js?v=2");
     if (request !== viewerRequest) {
       return;
     }

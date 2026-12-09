@@ -1,4 +1,4 @@
-import { site, emptyState } from "./shell.js";
+import { site, emptyState } from "./shell.js?v=2";
 
 const goalHost = document.getElementById("support-goal");
 const progressSection = document.getElementById("support-progress");
