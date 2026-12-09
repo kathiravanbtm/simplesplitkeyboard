@@ -98,7 +98,13 @@ export function createSupportCard() {
   const section = document.createElement("section");
   section.className = "support-card";
   section.setAttribute("aria-label", "Support this project");
-  section.append(emptyState("Support text is not written yet."));
+  if (isTodo(site?.support_card)) {
+    section.append(emptyState("Support text is not written yet."));
+  } else {
+    const sentence = document.createElement("p");
+    sentence.textContent = site.support_card;
+    section.append(sentence);
+  }
 
   const goal = site?.goal;
   if (goal && Number.isFinite(goal.full_usd) && goal.full_usd > 0) {
