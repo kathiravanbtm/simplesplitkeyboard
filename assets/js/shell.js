@@ -222,7 +222,7 @@ function createFooter() {
   license.className = "footer-license";
   license.append(
     document.createTextNode(
-      "Site code is MIT. Guide text and original designs are CC BY-NC 4.0. Third-party files keep their authors' licenses; see ",
+      "Site code is MIT. Guide text and site copy are CC BY-NC 4.0. Keyboard files keep the licenses listed in Credits; see ",
     ),
   );
   const credits = document.createElement("a");

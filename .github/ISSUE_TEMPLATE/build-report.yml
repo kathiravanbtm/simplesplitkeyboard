@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Model
-      description: Corne, Sofle, Lily58 or another model.
+      description: Corne, Cornedeon or another model.
       placeholder: Corne
     validations:
       required: true

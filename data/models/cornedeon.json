@@ -1,0 +1,14 @@
+{
+  "id": "cornedeon",
+  "name": "Cornedeon",
+  "summary": "The Cornedeon, also known as Corne 3 Plus, is an open-source, 3D-printable ergonomic split mechanical keyboard.",
+  "keys": "46-54",
+  "image": "assets/img/cornedeon.webp",
+  "origin": {
+    "name": "alko",
+    "url": "https://www.reddit.com/user/a_l_k_0/",
+    "license": "MIT"
+  },
+  "handwired_notes": "Handwired suitability, switch layout and controller details have not been verified. Do not print or build from this entry until the owner supplies verified specifications.",
+  "variants": []
+}

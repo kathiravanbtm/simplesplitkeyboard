@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Model
-      placeholder: Sofle
+      placeholder: Cornedeon
     validations:
       required: true
   - type: input
