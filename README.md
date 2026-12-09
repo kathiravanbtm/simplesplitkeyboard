@@ -1,6 +1,6 @@
 # Simple Split Keyboard
 
-A static site for building handwired split keyboards and finding printable case and plate files for Corne, Sofle and Lily58. Files are credited to their authors and linked to the original listing.
+A static site for building handwired split keyboards and finding printable case and plate files for Corne and Cornedeon. Files are credited to their authors and linked to the original listing.
 
 ## Run locally
 
@@ -16,14 +16,16 @@ The plain `python3 -m http.server 8000` works too, but the browser may serve a
 cached copy of a changed JSON or JS file; hard refresh (Ctrl+Shift+R) if an edit
 does not appear.
 
+The site starts in light mode. The theme toggle saves your choice in browser
+storage so it stays selected after refreshes and page navigation.
+
 ## Scripts
 
 - `npm run dev` starts the local server on port 8000 with no-cache headers.
 - `npm run validate` checks the site and model data.
 - `npm run test` runs the validator against deliberately broken samples.
 - `npm run links` checks every source, license and author link in the production data, plus the sponsor link.
-- `npm run release` fails on leftover placeholders, dev fixture references, an incomplete About page, or a fixed page without a title, description or h1.
-- `npm run make-test-stl` regenerates the test cube in data/dev/.
+- `npm run release` fails on leftover placeholders, an incomplete About page, or a fixed page without a title, description or h1.
 
 Node scripts use only Node built-ins. There are no dependencies and no build step.
 
@@ -39,7 +41,7 @@ index.html
 about/  guide/  credits/  support/  feedback/
 assets/css/  assets/js/  assets/img/  assets/vendor/
 content/guide/
-data/site.json  data/models/  data/dev/
+data/site.json  data/models/
 files/<model>/<variant>/
 scripts/
 ```
@@ -50,13 +52,15 @@ scripts/
 - Every file entry needs an author, a license and a source URL.
 - Third-party files are linked by default. A copy is hosted only when the owner has set `hosted`, `redistribution_ok` and `license_url` after reading the license.
 - Use the original listing as the source, never an aggregator such as Yeggi.
+- Optional variant card images are owner-supplied 4:3 WebP files (up to 120 KB) in `assets/img/`, referenced by that variant's `image` field. A name placeholder is shown when no image is supplied.
 
 ## Licensing
 
 | File | License | Covers |
 | --- | --- | --- |
 | `LICENSE` | MIT | Code only: page HTML, `assets/css/`, `assets/js/`, `scripts/`, `package.json` |
-| `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content, `data/` descriptions, owner-made images and original designs |
+| `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content, `data/` descriptions and owner-made images |
+| `files/corne/*.stl` | MIT | Owner-created Corne case files, credited individually on the Credits page |
 | `THIRD_PARTY.md` | Each library's own license | `assets/vendor/` |
 | Credits page | Each author's own license | Third-party files, shown per file |
 

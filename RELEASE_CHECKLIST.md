@@ -19,10 +19,9 @@ npm run release
 - `test` proves the validator still catches the broken fixtures.
 - `links` fetches every `source_url`, `license_url` and `author_url` in the
   production data. A blocked or timed-out host is a failure, not a warning.
-- `release` fails while any `TODO(user)` remains outside `data/dev/`, while the
-  About page still holds placeholder blocks, while production data mentions the
-  dev fixture, or while a fixed page lacks a `<title>`, a meta description or
-  an `<h1>`.
+- `release` fails while any `TODO(user)` remains, while the About page still
+  holds placeholder blocks, or while a fixed page lacks a `<title>`, a meta
+  description or an `<h1>`.
 
 Do not edit a check to make it pass. Fix the content or ask the owner.
 
@@ -138,16 +137,15 @@ as the base for the paths below.
 
 ### Loading behaviour
 
-- [ ] On a variant page, the viewer, three.js and the STL are not requested
-      before the visitor asks for the preview. On mobile the Load 3D preview
-      button is shown and nothing loads until it is used.
-- [ ] Opening a 3D preview loads only the viewer files and the chosen STL, and
-      Reset view works.
+- [ ] Opening a variant selects its first STL. If its known size is 5000 KB or
+      less, the preview loads automatically on desktop and mobile. Larger files
+      and files with an unknown size wait for the Load 3D preview button.
+- [ ] The viewer shows file size before loading. Reset, top, bottom, left,
+      right, front and back view controls work after loading.
 - [ ] `marked` loads on the Guide page only. It is not requested on Home, About,
       Credits, Support or Feedback.
-- [ ] Under the live hostname the dev fixture does not appear in the sidebar,
-      the model grid or the Credits page. The Credits page shows the empty file
-      line when no production file entries exist.
+- [ ] Only production models and files appear in the model grid, sidebar and
+      Credits page.
 
 ### Section 12 checks that only the live site can prove
 
@@ -160,11 +158,14 @@ as the base for the paths below.
       content.
 - [ ] Text and controls meet 4.5:1 contrast in light and dark mode, and the goal
       bar and status badge stay visible.
+- [ ] Light mode is the default. Switching themes persists through reloads and
+      navigation to another fixed page.
 - [ ] The console has no uncaught errors.
 - [ ] Network requests stay on the site host apart from an STL the visitor chose
       to load and links the visitor clicked. No analytics, cookies, web fonts or
       CDN requests appear.
-- [ ] `document.cookie` is empty and no site storage is written.
+- [ ] `document.cookie` is empty. The only site storage is the saved light/dark
+      preference.
 - [ ] A deep link still works after a hard refresh under the project path.
 
 If a check fails, fix it locally, run the four scripts in section 1 again, and

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static website that helps people build handwired split keyboards (Corne, Sofle, Lily58) and find printable case and plate files. Free for everyone. Funded by donations through GitHub Sponsors so the owner can buy a 3D printer and test the files. Owner: GitHub user `kathiravanbtm`.
+Static website that helps people build handwired split keyboards (Corne and Cornedeon) and find printable case and plate files. Free for everyone. Funded by donations through GitHub Sponsors so the owner can buy a 3D printer and test the files. Owner: GitHub user `kathiravanbtm`.
 
 Read this whole file before doing anything. If it conflicts with what you were about to do, this file wins. If something is missing, ask the owner. Do not guess.
 
@@ -20,11 +20,11 @@ The site must feel like a small, complete website, not one long page. Each page 
 4. **Status is honest.** Allowed values: `tested_by_me`, `community_tested`, `untested`, `wanted`. Only the owner sets `tested_by_me`. `community_tested` requires an `evidence_url` pointing to a public report. Default is `untested`; use `wanted` when no file exists.
 5. **Print settings are starting points.** Show them only with a `source` and a `tested` flag. Never show settings that have no source.
 6. **A render is not proof.** Previews show geometry. The status badge is the only statement about whether a file fits.
-7. **No `TODO(user)` ships.** `npm run release` must fail while any remains outside `data/dev/`.
-8. **Do not write technical build instructions.** The guide text comes from the owner. You scaffold the structure only.
+7. **No `TODO(user)` ships.** `npm run release` must fail while any remains.
+8. **Do not invent technical build instructions.** Use owner-provided information or clearly credit trusted sources. Other guides remain open for contributions until suitable sources or owner text are available.
 9. **No emoji anywhere.** Not in the site, code, comments, scripts, docs, issue forms, README or commit messages.
 10. **Supporters are listed only with consent.** Names come from the owner, by hand, with `consent: true`. Never generate, guess or scrape supporter names.
-11. **Credit the original source, never an aggregator.** Files come from places like Printables and Thingiverse. Yeggi is a search engine, not a source: never use a Yeggi URL as `source_url`, `author_url` or `url`. Use the original listing. The `license` is whatever that listing states; if it states none or is unclear, leave `TODO(user)` and treat the file as link-only. Remixes follow the upstream license, and files under no-derivatives or personal-use terms are never hosted. The site's own license covers only the owner's text and original designs.
+11. **Credit the original source, never an aggregator.** Files come from places like Printables and Thingiverse. Yeggi is a search engine, not a source: never use a Yeggi URL as `source_url`, `author_url` or `url`. Use the original listing. The `license` is whatever that listing states; if it states none or is unclear, leave `TODO(user)` and treat the file as link-only. Remixes follow the upstream license, and files under no-derivatives or personal-use terms are never hosted. Owner-created files use the license stated in their data entry; the site’s written content and images use the license whose scope is stated in `CONTENT_LICENSE.md`.
 
 ## 3. Stack and hosting
 
@@ -59,9 +59,8 @@ content/guide/*.md          written by the owner; you scaffold headings only
 data/site.json              title, repo, contact email, sponsor url, goal numbers, progress note, supporters, flags
 data/models/index.json      ordered list of model ids
 data/models/<id>.json       one file per model, with its variants and files
-data/dev/                   test fixtures, loaded only on localhost
 files/<model>/<variant>/    only files with hosted: true
-scripts/                    validate, test-validate, check-links, check-release, make-test-stl
+scripts/                    validate, test-validate, check-links, check-release
 .github/FUNDING.yml
 .github/ISSUE_TEMPLATE/     build-report.yml, fit-issue.yml, variant-request.yml, feedback.yml, config.yml
 LICENSE  CONTENT_LICENSE.md  THIRD_PARTY.md  README.md  RELEASE_CHECKLIST.md  .nojekyll
@@ -76,7 +75,8 @@ Each license file opens with one plain sentence saying exactly which paths it co
 | File | License | Covers |
 | --- | --- | --- |
 | `LICENSE` | MIT | Code only: all `index.html` and page HTML, `assets/css/`, `assets/js/`, `scripts/`, `package.json` |
-| `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content (`content/`, About, Support and other copy), `data/` descriptions, `assets/img/` images made by the owner, and any original designs the owner hosts in `files/` |
+| `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content (`content/`, About, Support and other copy), `data/` descriptions and `assets/img/` images made by the owner |
+| Corne STL files in `files/corne/` | MIT | Four owner-created case files; each is listed on the Credits page |
 | `THIRD_PARTY.md` | Each library's own license | `assets/vendor/` |
 | Credits page | Each author's own license | Third-party files, shown per file |
 
@@ -104,12 +104,12 @@ The README repeats this table in short form. The site name and any logo are not 
 #/<model>/<variant>/<file>      same page with that file loaded in the viewer
 ```
 
-Unknown hash routes show a not-found state with a link home. Model ids must not equal a fixed page folder name (`about`, `guide`, `credits`, `support`, `feedback`, `dev`); the validator checks this.
+Unknown hash routes show a not-found state with a link home. Model ids must not equal a fixed page folder name (`about`, `guide`, `credits`, `support`, `feedback`); the validator checks this.
 
 ### Every page, without exception
 
-- Shared header with the site title and navigation: Models, Guide, About, Credits, Support, Feedback. The current page is marked with `aria-current="page"`.
-- Shared footer with the repo link, a small "Support this project" link, and one license line: "Site code is MIT. Guide text and original designs are CC BY-NC 4.0. Third-party files keep their authors' licenses; see Credits." The words "Credits" links to the Credits page.
+- Shared header with the site title and navigation: Guide, About, Credits, Support, Feedback. The current page is marked with `aria-current="page"`. Models are navigated from the home grid and workspace sidebar.
+- Shared footer with the repo link, a small "Support this project" link, and one license line: "Site code is MIT. Guide text and site copy are CC BY-NC 4.0. Keyboard files keep the licenses listed in Credits; see Credits." The words "Credits" links to the Credits page.
 - Its own `<title>`, `<meta name="description">`, `<h1>` and Open Graph title and description (static text, no third-party requests, no image tag unless the owner supplies a local image).
 - On hash navigation, the document title updates, the page scrolls to the top, and the new `<h1>` receives focus so screen readers announce the change.
 - A skip link to main content, and semantic landmarks.
@@ -139,7 +139,7 @@ Status badge and summary, files (each with author, license, source, hosted or li
   "id": "corne",
   "name": "Corne",
   "summary": "TODO(user)",
-  "keys": null,
+  "keys": "42 or 36",
   "image": "assets/img/corne.webp",
   "origin": { "name": "TODO(user)", "url": "TODO(user)", "license": "TODO(user)" },
   "handwired_notes": "TODO(user)",
@@ -151,6 +151,7 @@ Status badge and summary, files (each with author, license, source, hosted or li
       "switches": "mx",
       "status": "wanted",
       "summary": "TODO(user)",
+      "image": "assets/img/corne-tented.webp",
       "bom": [],
       "print": null,
       "files": []
@@ -214,14 +215,12 @@ A supporter entry is `{ "name": "...", "url": "", "consent": true }`. `progress_
 - `data/site.json` missing a required key.
 - A model `image` path that does not exist (warning only).
 
-`scripts/test-validate.mjs` runs the validator against deliberately broken samples and fails if the validator does not catch every one. `scripts/check-links.mjs` checks every `source_url`, `license_url` and `author_url`. `scripts/check-release.mjs` fails on any `TODO(user)` outside `data/dev/`, on any dev fixture referenced from production data, on missing About content, and on any fixed page that lacks a `<title>`, a meta description or an `<h1>`.
-
-**Dev fixtures.** `data/dev/` is loaded only when the hostname is `localhost` or `127.0.0.1`. It holds one test model whose STL is a cube generated by `scripts/make-test-stl.mjs`, labelled as generated. It exists to test the viewer, and no production page may reference it.
+`scripts/test-validate.mjs` runs the validator against deliberately broken samples and fails if the validator does not catch every one. `scripts/check-links.mjs` checks every `source_url`, `license_url` and `author_url`. `scripts/check-release.mjs` fails on any `TODO(user)`, on missing About content, and on any fixed page that lacks a `<title>`, a meta description or an `<h1>`.
 
 ## 7. Page content
 
 - **Home.** See section 5.
-- **Guide.** Scaffold these files in `content/guide/` with headings and `TODO(user)` only: what handwired means, parts and tools, wiring the matrix, firmware, printing the case, assembly, testing and troubleshooting. The Guide page renders them in order with a section list at the top. The owner writes the content.
+- **Guide.** The Guide page renders the section files in order with a section list at the top. Use owner-provided text or clearly credited trusted sources; keep other guides open for contribution until suitable content is available.
 - **About.** A real page about the owner. Provide the structure (who, why, what the money buys, how AI assistance was used) with `TODO(user)` blocks. No stock photo or generated persona. Ends with the compact support card.
 - **Credits.** Generated from the data: one row per file with author, license and source, sorted by model. Also lists vendored libraries. Starts with a short plain notice: files belong to their authors, each file's terms are shown in its row and set on the original listing, the site's own license covers only the owner's text and original designs, and anyone who wants a link or hosted copy removed can write to `contact_email`. The owner confirms the notice wording (`TODO(user)`). Ends with the compact support card.
 - **Support.** See section 10.
@@ -231,8 +230,8 @@ A supporter entry is `{ "name": "...", "url": "", "consent": true }`. `progress_
 ## 8. Viewer
 
 - three.js with `STLLoader` and `OrbitControls`, loaded only when the viewer opens.
-- On desktop, auto-load a selected file if `size_kb` is 5000 or less. Above that, or when the size is unknown, require a click. On mobile always require a click. Show the file size before loading.
-- Neutral grey material, two lights, no background art. Fit the camera to the bounding box, show dimensions in mm (assume STL units are mm and say so), and provide a reset-view button. Nothing else.
+- Select the first STL by default for a variant and auto-load it when its known size is 5000 KB or less on desktop and mobile. Above that, or when the size is unknown, require a click. Show the file size before loading.
+- Neutral grey material, two lights, no background art. Fit the camera to the bounding box, show dimensions in mm (assume STL units are mm and say so), and provide reset, top, bottom, left, right, front and back view controls.
 - If a cross-origin fetch fails, say what happened and show the link to the source. Never fail silently. Expect this for most linked files (Printables and Thingiverse downloads usually block cross-site fetches or need login). Do not work around it with a proxy or by hotlinking; the preview works for hosted files only.
 - The canvas has an `aria-label` and a text alternative with the file name and dimensions.
 
@@ -240,13 +239,13 @@ A supporter entry is `{ "name": "...", "url": "", "consent": true }`. `progress_
 
 Subject: a hobbyist workshop tool where people compare and download files. The workspace (sidebar, viewer, file bar) is the one memorable thing. Everything else stays quiet.
 
-- **Palette.** Light: `--bg #F6F7F8`, `--surface #FFFFFF`, `--ink #1A1F24`, `--muted #5A6670`, `--rule #D3D9DE`, `--accent #0B6E8E`. Dark, under `prefers-color-scheme`: `--bg #14181B`, `--surface #1B2024`, `--ink #E8ECEF`, `--muted #9AA7B0`, `--rule #2D353B`, `--accent #5BB6D4`. Status badges use text plus a shape, never colour alone.
+- **Palette.** Light is the default: `--bg #F6F7F8`, `--surface #FFFFFF`, `--ink #1A1F24`, `--muted #5A6670`, `--rule #D3D9DE`, `--accent #0B6E8E`. The visitor can switch to dark mode: `--bg #14181B`, `--surface #1B2024`, `--ink #E8ECEF`, `--muted #9AA7B0`, `--rule #2D353B`, `--accent #5BB6D4`. Save that choice in local storage. Status badges use text plus a shape, never colour alone.
 - **Type.** `system-ui` sans for everything, 17px body, line-height 1.6, line length at most 70ch, weights 400 and 600. A monospace face only for file names, sizes, dimensions and print numbers.
 - **Shape.** One border radius (4px) everywhere. 1px rules for structure. No shadows.
 - CSS stays minimal: browser defaults first, no decorative styling, and every rule must serve layout, readability, contrast or focus. The only exceptions are a bordered sponsor link, a bold thicker-bordered selected file chip, a 1px rule between Credits rows, and muted empty-state labels.
 - **Page layout.** Fixed pages (About, Guide, Credits, Support, Feedback) share one reading layout: a single column at most 70ch wide, a clear `<h1>`, a one-line intro, then sections with `<h2>`. Consistent spacing, so each page looks like part of one site.
 - **Home.** The first screen is the sentence and the model grid. Grid tiles are equal-ratio image tiles with the name and key count beneath.
-- **Placeholders.** Until the owner supplies `assets/img/<model>.webp` (at most 120 KB, 4:3), show a flat tinted box with the model name set in type. No stock art, no generated imagery.
+- **Placeholders.** Until the owner supplies `assets/img/<model>.webp` (at most 120 KB, 4:3), show a flat tinted box with the model name set in type. Variant images are optional owner-supplied 4:3 WebP files (at most 120 KB) in `assets/img/`, referenced by the variant's `image` field. Show the variant name in a flat tinted placeholder when absent. No stock art or generated imagery.
 - **Motion.** Only the sidebar or drawer opening (150ms or less). Respect `prefers-reduced-motion`.
 - **Copy.** Sentence case, plain verbs, specific. Buttons name the action: "Load 3D preview", "Report a fit issue", "Sponsor on GitHub". Errors say what happened and what to do. Empty states say what is missing and how to contribute.
 - **Avoid these defaults:** cream background with a terracotta accent, near-black with a single acid accent, rows of identical rounded cards with soft shadows, gradients, glass effects, all-caps labels above headings, spaced dot-separated meta strings, an arrow appended to links, emoji, hover lift effects, scroll-triggered entrance animations. Number steps only where the content is a real sequence, such as guide steps.
@@ -288,7 +287,7 @@ One reusable component in `shell.js`: a single sentence (owner-written, `TODO(us
 - Responsive from 360px wide, no horizontal page scroll.
 - Everything works by keyboard: the sidebar tree, the file chips, the viewer's reset button, the header navigation. Visible focus. Semantic landmarks. `lang="en"`. Contrast at least 4.5:1. Alt text on images.
 - Shell (HTML, CSS and JS, excluding vendor) at most 150 KB uncompressed. Images lazy-load.
-- No analytics, cookies, web fonts or third-party requests in v1. The only external fetches are STL files the visitor chooses to load and links they click.
+- No analytics, cookies, web fonts or third-party requests in v1. The only external fetches are STL files the visitor chooses to load and links they click. The light/dark preference is saved in local storage.
 - A deep link to any fixed page or hash route must work after a hard refresh.
 
 ## 13. Workflow and commits
