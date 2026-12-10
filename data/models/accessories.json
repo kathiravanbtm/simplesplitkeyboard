@@ -1,0 +1,94 @@
+{
+  "id": "accessories",
+  "name": "Accessories",
+  "summary": "Printable keycaps and a keycap puller for keyboard builds.",
+  "keys": null,
+  "image": "",
+  "origin": {
+    "name": "See individual file credits",
+    "url": "",
+    "license": "Varies by file"
+  },
+  "handwired_notes": "",
+  "variants": [
+    {
+      "id": "minimal-flat-keycaps",
+      "name": "Minimal flat keycaps",
+      "kind": "other",
+      "switches": null,
+      "status": "untested",
+      "summary": "Two 1u flat keycaps, in 1 mm and 2 mm variants.",
+      "bom": [],
+      "image": "assets/img/accessories/2mm.webp",
+      "print": null,
+      "files": [
+        {
+          "id": "minimal-flat-keycap-1u-1mm",
+          "label": "Minimal flat keycap, 1u, 1 mm",
+          "role": "other",
+          "side": "both",
+          "format": "stl",
+          "url": "files/tools/minimal flat keycap 1u 1mm.stl",
+          "hosted": true,
+          "size_kb": 114.7,
+          "author": "takuma3_",
+          "author_url": "https://www.printables.com/@takuma3__159885",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/973063-minimal-flat-keycaps",
+          "redistribution_ok": true,
+          "modified_by_us": true,
+          "modification_note": "Converted from 3MF to STL by kathiravanbtm"
+        },
+        {
+          "id": "minimal-flat-keycap-1u-2mm",
+          "label": "Minimal flat keycap, 1u, 2 mm",
+          "role": "other",
+          "side": "both",
+          "format": "stl",
+          "url": "files/tools/minimal flat keycap 1u 2mm.stl",
+          "hosted": true,
+          "size_kb": 105.2,
+          "author": "takuma3_",
+          "author_url": "https://www.printables.com/@takuma3__159885",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/973063-minimal-flat-keycaps",
+          "redistribution_ok": true,
+          "modified_by_us": true,
+          "modification_note": "Converted from 3MF to STL by kathiravanbtm"
+        }
+      ]
+    },
+    {
+      "id": "keycap-puller",
+      "name": "Keycap puller",
+      "kind": "other",
+      "switches": null,
+      "status": "untested",
+      "summary": "A parametric keycap puller.",
+      "bom": [],
+      "image": "assets/img/accessories/keycaps.webp",
+      "print": null,
+      "files": [
+        {
+          "id": "keypuller",
+          "label": "Parametric keycap puller",
+          "role": "other",
+          "side": "both",
+          "format": "stl",
+          "url": "files/tools/keypuller.stl",
+          "hosted": true,
+          "size_kb": 41.7,
+          "author": "al177",
+          "author_url": "https://www.thingiverse.com/al177",
+          "license": "CC BY-NC-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "source_url": "https://www.thingiverse.com/thing:63154",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
+    }
+  ]
+}

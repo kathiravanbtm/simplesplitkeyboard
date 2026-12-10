@@ -284,7 +284,6 @@ export function validateProject(root = DEFAULT_ROOT) {
   const warnings = [];
   const sitePath = path.join(root, "data/site.json");
   const indexPath = path.join(root, "data/models/index.json");
-  const accessoriesPath = path.join(root, "data/accessories.json");
 
   const site = readJson(sitePath, errors);
   if (site !== null) {
@@ -344,27 +343,6 @@ export function validateProject(root = DEFAULT_ROOT) {
         const model = readJson(modelPath, errors);
         if (model !== null) {
           validateModel(model, id, root, errors, warnings);
-        }
-      });
-    }
-  }
-
-  const accessories = fs.existsSync(accessoriesPath)
-    ? readJson(accessoriesPath, errors)
-    : null;
-  if (accessories !== null) {
-    if (!Array.isArray(accessories)) {
-      errors.push("data/accessories.json: must be an array");
-    } else {
-      const seenAccessories = new Set();
-      accessories.forEach((file, index) => {
-        const where = `data/accessories.json[${index}]`;
-        validateFile(file, where, root, errors);
-        if (isObject(file) && present(file.id)) {
-          if (seenAccessories.has(file.id)) {
-            errors.push(`${where}: duplicate id "${file.id}"`);
-          }
-          seenAccessories.add(file.id);
         }
       });
     }

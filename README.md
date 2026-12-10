@@ -62,8 +62,8 @@ scripts/
 | `CONTENT_LICENSE.md` | CC BY-NC 4.0 | The owner's written content, `data/` descriptions and owner-made images |
 | `files/corne/*.stl` | CC BY 4.0 | Remixed from Daniel Yordanov's wireless Corne base, credited individually on the Credits page |
 | `files/cornedeon/*.stl` | CC BY 4.0 | Remixed from alko's Cornedeon base, credited individually on the Credits page |
-| `files/tools/*.3mf` | CC BY 4.0 | takuma3_'s keycaps, linked and credited on the Credits page |
-| `files/tools/keypuller.stl` | CC BY-NC-SA 4.0 | al177's keycap puller, linked and credited on the Credits page |
+| `files/tools/minimal flat keycap*.stl` | CC BY 4.0 | takuma3_'s keycaps, converted from 3MF and credited on the Credits page |
+| `files/tools/keypuller.stl` | CC BY-NC-SA 4.0 | al177's keycap puller, hosted and credited on the Credits page |
 | `THIRD_PARTY.md` | Each library's own license | `assets/vendor/` |
 | Credits page | Each author's own license | Third-party files, shown per file |
 

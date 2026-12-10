@@ -49,15 +49,6 @@ export const models = await (async () => {
   return loaded.filter(Boolean);
 })();
 
-export const accessories = await (async () => {
-  try {
-    return await fetchJson("data/accessories.json");
-  } catch (error) {
-    console.error(error);
-    return [];
-  }
-})();
-
 export const paths = {
   home: url(""),
   guide: url("guide/"),
