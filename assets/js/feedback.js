@@ -1,4 +1,4 @@
-import { site, emptyState } from "./shell.js?v=2";
+import { site, emptyState } from "./shell.js?v=3";
 
 const linksHost = document.getElementById("feedback-links");
 const emailHost = document.getElementById("feedback-email");

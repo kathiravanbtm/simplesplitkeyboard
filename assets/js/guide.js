@@ -1,5 +1,5 @@
 import { marked } from "../vendor/marked/12.0.2/marked.esm.js";
-import { emptyState } from "./shell.js?v=2";
+import { emptyState } from "./shell.js?v=3";
 
 const sectionList = document.getElementById("guide-sections");
 const content = document.getElementById("guide-content");

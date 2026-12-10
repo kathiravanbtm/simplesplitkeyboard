@@ -403,14 +403,6 @@ main[tabindex="-1"]:focus {
   background: var(--accent);
 }
 
-.goal-marker {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 2px;
-  background: var(--ink);
-}
-
 @media (min-width: 900px) {
   .variant-view {
     display: flex;

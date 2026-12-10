@@ -109,33 +109,24 @@ export function createSupportCard() {
   const goal = site?.goal;
   if (goal && Number.isFinite(goal.full_usd) && goal.full_usd > 0) {
     const raised = Number.isFinite(goal.raised_usd) ? goal.raised_usd : 0;
-    const minimum = Number.isFinite(goal.min_usd) ? goal.min_usd : 0;
     const full = goal.full_usd;
     const fillPercent = Math.max(0, Math.min(100, (raised / full) * 100));
-    const markerPercent = Math.max(0, Math.min(100, (minimum / full) * 100));
 
     const bar = document.createElement("div");
     bar.className = "goal-bar";
     bar.setAttribute("role", "img");
-    bar.setAttribute(
-      "aria-label",
-      `Raised ${raised} of ${full} US dollars. Minimum goal ${minimum}.`,
-    );
+    bar.setAttribute("aria-label", `Raised ${raised} of ${full} US dollars.`);
 
     const fill = document.createElement("span");
     fill.className = "goal-fill";
     fill.style.width = `${fillPercent}%`;
 
-    const marker = document.createElement("span");
-    marker.className = "goal-marker";
-    marker.style.left = `${markerPercent}%`;
-
-    bar.append(fill, marker);
+    bar.append(fill);
     section.append(bar);
 
     const amounts = document.createElement("p");
     amounts.className = "goal-text";
-    amounts.textContent = `Raised $${raised} of $${full}. Minimum goal $${minimum}.`;
+    amounts.textContent = `Raised $${raised} of $${full}.`;
     section.append(amounts);
   }
 

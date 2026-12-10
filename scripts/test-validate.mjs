@@ -17,14 +17,12 @@ function baseFixture() {
       contact_email: "test@example.com",
       sponsor_url: "https://github.com/sponsors/owner",
       goal: {
-        min_usd: 100,
         full_usd: 200,
         raised_usd: 0,
         deadline: "2027-03-31",
       },
       progress_note: "",
       supporters: [],
-      upi: { enabled: false },
     },
     index: ["test"],
     models: [
@@ -242,7 +240,7 @@ const cases = [
   {
     name: "site.json missing a required key",
     mutate(fixture) {
-      delete fixture.site.upi;
+      delete fixture.site.contact_email;
     },
   },
 ];

@@ -23,10 +23,9 @@ const SITE_KEYS = [
   "goal",
   "progress_note",
   "supporters",
-  "upi",
 ];
 
-const GOAL_KEYS = ["min_usd", "full_usd", "raised_usd", "deadline"];
+const GOAL_KEYS = ["full_usd", "raised_usd", "deadline"];
 
 const MODEL_KEYS = [
   "id",
@@ -318,9 +317,6 @@ export function validateProject(root = DEFAULT_ROOT) {
         });
       }
 
-      if (!isObject(site.upi)) {
-        errors.push("data/site.json: upi must be an object");
-      }
     }
   }
 

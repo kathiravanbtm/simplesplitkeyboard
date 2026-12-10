@@ -6,14 +6,10 @@
   "contact_email": "kathiravanbtm@gmail.com",
   "sponsor_url": "https://github.com/sponsors/kathiravanbtm",
   "goal": {
-    "min_usd": 120,
     "full_usd": 250,
     "raised_usd": 0,
     "deadline": "2027-03-31"
   },
   "progress_note": "",
-  "supporters": [],
-  "upi": {
-    "enabled": false
-  }
+  "supporters": []
 }

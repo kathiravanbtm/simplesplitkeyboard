@@ -116,7 +116,7 @@ Unknown hash routes show a not-found state with a link home. Model ids must not 
 
 ### Home
 
-One plain sentence on what the site is, then the model grid, then a short guide entry (the section titles from `content/guide/`, each linking to the Guide page), then the compact support card. No hero art.
+One plain sentence on what the site is, then the model grid, a short guide entry (the section titles from `content/guide/`, each linking to the Guide page), the "Why $250?" section, and the compact support card. No hero art.
 
 ### Desktop (900px and wider), model and variant views
 
@@ -193,10 +193,9 @@ A file entry:
   "repo": "TODO(user)",
   "contact_email": "kathiravanbtm@gmail.com",
   "sponsor_url": "https://github.com/sponsors/kathiravanbtm",
-  "goal": { "min_usd": 120, "full_usd": 250, "raised_usd": 0, "deadline": "2027-03-31" },
+  "goal": { "full_usd": 250, "raised_usd": 0, "deadline": "2027-03-31" },
   "progress_note": "",
-  "supporters": [],
-  "upi": { "enabled": false }
+  "supporters": []
 }
 ```
 
@@ -259,12 +258,12 @@ The word for this is "Support". Route `support/`, nav label "Support", page head
 In this order:
 
 1. Intro: why a printer is needed. Owner-written (`TODO(user)`).
-2. Goal bar, from `data/site.json`: draw the raised amount against the full goal, with a marker at the minimum labelled for a refurbished printer. Amounts and the deadline shown as plain text. The deadline is `2027-03-31` (owner to confirm).
-3. Progress note: shown only when `progress_note` is non-empty. Plain text, written by the owner. If empty, show nothing, not a placeholder sentence.
-4. "Sponsor on GitHub" button linking to `https://github.com/sponsors/kathiravanbtm`.
-5. What the money buys, and what happens if the goal is missed. Owner-written (`TODO(user)`). You do not write promises.
-6. Supporters list: names from `supporters`, each with consent. If the list is empty, show one plain line saying no supporters are listed yet. Never generate names.
-7. UPI block: hidden unless `upi.enabled` is true and `assets/img/upi-qr.png` exists. Never fabricate a UPI ID or QR.
+2. Goal bar, from `data/site.json`: draw the raised amount against the full goal. Amounts and the deadline are shown as plain text. The current goal is to buy a Bambu Lab A1 mini or an Ender 3 V3 SE, depending on how much is raised.
+3. "Why $250?" section: explain the approximate printer price, possible payment fees, and example donation combinations. Show it on Support and near the bottom of Home.
+4. Progress note: shown only when `progress_note` is non-empty. Plain text, written by the owner. If empty, show nothing, not a placeholder sentence.
+5. "Sponsor on GitHub" button linking to `https://github.com/sponsors/kathiravanbtm`.
+6. What the money buys, and what happens if the goal is missed. Owner-written (`TODO(user)`). You do not write promises.
+7. Supporters list: names from `supporters`, each with consent. If the list is empty, show one plain line saying no supporters are listed yet. Never generate names.
 
 ### Compact support card
 
@@ -319,6 +318,5 @@ Ask these in the first message of the first session. Proceed on the default only
 | Code license | MIT |
 | Goal deadline | 2027-03-31 |
 | Analytics | none |
-| UPI QR | disabled |
 | Contact email on the Feedback page | kathiravanbtm@gmail.com |
 | Support card sentence and Support page text | none, owner writes |

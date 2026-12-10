@@ -32,7 +32,6 @@ Do not edit a check to make it pass. Fix the content or ask the owner.
   the compact support card sentence.
 - A progress note only if there is real progress to report.
 - Supporter names, each with `consent: true`. Never add a name without it.
-- UPI QR and `upi.enabled` only if the owner enables that route.
 - The Credits licensing notice wording.
 - About: who, why, what the money buys, and how AI assistance was used.
 - Feedback handling text.
