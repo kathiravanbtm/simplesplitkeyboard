@@ -59,6 +59,10 @@ function renderFile(file) {
     credit.append(document.createTextNode(file.author));
   }
 
+  if (file.modified_by_us === true) {
+    credit.append(document.createTextNode(". Modified by kathiravanbtm"));
+  }
+
   credit.append(document.createTextNode(". License: "));
   const license = linkOrText(file.license_url, file.license);
   if (isTodo(file.license)) {

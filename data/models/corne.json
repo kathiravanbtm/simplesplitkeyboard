@@ -1,13 +1,13 @@
 {
   "id": "corne",
   "name": "Corne",
-  "summary": "an open-source, split ergonomic mechanical keyboard designed by foostan.",
+  "summary": "A remixed Corne split ergonomic keyboard based on Daniel Yordanov's wireless Corne design.",
   "keys": "42 or 36",
   "image": "assets/img/corne/corne.webp",
   "origin": {
-    "name": "foostan",
-    "url": "https://github.com/foostan/corne",
-    "license": "MIT"
+    "name": "Daniel Yordanov",
+    "url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
+    "license": "CC BY 4.0"
   },
   "handwired_notes": "Corne has 42-key and 36-key configurations. Confirm the STL's intended layout before building; a handwired build needs a PCB-independent plate and enough wiring clearance.",
   "variants": [

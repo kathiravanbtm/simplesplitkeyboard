@@ -71,6 +71,19 @@ function collectLinks() {
     }
   }
 
+  const accessoriesPath = path.join(DATA_DIR, "accessories.json");
+  if (fs.existsSync(accessoriesPath)) {
+    const accessories = readJson(accessoriesPath);
+    if (Array.isArray(accessories)) {
+      for (const file of accessories) {
+        const where = `accessories/${file.id || "unknown"}`;
+        for (const key of LINK_KEYS) {
+          add(file[key], `${where} ${key}`);
+        }
+      }
+    }
+  }
+
   const site = readJson(path.join(DATA_DIR, "site.json"));
   if (site) {
     for (const key of SITE_KEYS) {
