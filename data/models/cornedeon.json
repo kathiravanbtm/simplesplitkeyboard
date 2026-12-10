@@ -10,5 +10,160 @@
     "license": "MIT"
   },
   "handwired_notes": "Handwired suitability, switch layout and controller details have not been verified. Do not print or build from this entry until the owner supplies verified specifications.",
-  "variants": []
+  "variants": [
+    {
+      "id": "mx",
+      "name": "MX",
+      "kind": "other",
+      "switches": "mx",
+      "status": "untested",
+      "summary": "",
+      "bom": [],
+      "image": "TODO(user)",
+      "print": null,
+      "files": [
+        {
+          "id": "mx-case",
+          "label": "Cornedeon_MX.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/Cornedeon_MX.stl",
+          "hosted": true,
+          "size_kb": 248.4,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/Cornedeon_MX.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
+    },
+    {
+      "id": "mx-tented",
+      "name": "MX tented",
+      "kind": "tented",
+      "switches": "mx",
+      "status": "untested",
+      "summary": "",
+      "bom": [],
+      "image": "TODO(user)",
+      "print": null,
+      "files": [
+        {
+          "id": "mx-tented-case",
+          "label": "Cornedeon_MX_Tented.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/Cornedeon_MX_Tented.stl",
+          "hosted": true,
+          "size_kb": 526.3,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/Cornedeon_MX_Tented.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
+    },
+    {
+      "id": "choc",
+      "name": "Choc",
+      "kind": "other",
+      "switches": "choc",
+      "status": "untested",
+      "summary": "",
+      "bom": [],
+      "image": "TODO(user)",
+      "print": null,
+      "files": [
+        {
+          "id": "choc-case",
+          "label": "Cornedeon_Choc.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/Cornedeon_Choc.stl",
+          "hosted": true,
+          "size_kb": 183.6,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/Cornedeon_Choc.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        },
+        {
+          "id": "choc-hand-wired-top",
+          "label": "cornedeon_choc_hand_wired_top.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/cornedeon_choc_hand_wired_top.stl",
+          "hosted": true,
+          "size_kb": 131.0,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/cornedeon_choc_hand_wired_top.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        },
+        {
+          "id": "choc-hand-wired-bottom",
+          "label": "cornedeon_choc_hand_wired_bottom.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/cornedeon_choc_hand_wired_bottom.stl",
+          "hosted": true,
+          "size_kb": 52.6,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/cornedeon_choc_hand_wired_bottom.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
+    },
+    {
+      "id": "choc-tented",
+      "name": "Choc tented",
+      "kind": "tented",
+      "switches": "choc",
+      "status": "untested",
+      "summary": "",
+      "bom": [],
+      "image": "TODO(user)",
+      "print": null,
+      "files": [
+        {
+          "id": "choc-tented-case",
+          "label": "Cornedeon_Choc_Tented.stl",
+          "role": "case",
+          "side": "both",
+          "format": "stl",
+          "url": "files/cornedeon/Cornedeon_Choc_Tented.stl",
+          "hosted": true,
+          "size_kb": 487.4,
+          "author": "alko",
+          "author_url": "https://www.reddit.com/user/a_l_k_0/",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/cornedeon/Cornedeon_Choc_Tented.stl",
+          "redistribution_ok": true,
+          "modified_by_us": false
+        }
+      ]
+    }
+  ]
 }
