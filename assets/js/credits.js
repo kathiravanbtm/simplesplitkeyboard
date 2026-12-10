@@ -1,4 +1,4 @@
-import { models, isTodo, emptyState } from "./shell.js?v=2";
+import { models, accessories, isTodo, emptyState } from "./shell.js?v=2";
 
 const filesHost = document.getElementById("credits-files");
 const librariesHost = document.getElementById("credits-libraries");
@@ -113,6 +113,18 @@ function renderFiles() {
 
       filesHost.append(heading, list);
     }
+  }
+
+  if (accessories.length > 0) {
+    const heading = document.createElement("h3");
+    heading.textContent = "Accessories";
+    const list = document.createElement("ul");
+    list.className = "credit-list";
+    for (const file of accessories) {
+      list.append(renderFile(file));
+      total += 1;
+    }
+    filesHost.append(heading, list);
   }
 
   if (total === 0) {

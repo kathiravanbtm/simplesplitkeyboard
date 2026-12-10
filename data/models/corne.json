@@ -31,13 +31,13 @@
           "url": "files/corne/Corne_case_tented.stl",
           "hosted": true,
           "size_kb": 442.9,
-          "author": "kathiravanbtm",
-          "author_url": "https://github.com/kathiravanbtm",
-          "license": "MIT",
-          "license_url": "https://opensource.org/license/mit",
-          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/Corne_case_tented.stl",
+          "author": "Daniel Yordanov",
+          "author_url": "https://www.printables.com/@dyordanov101_4040644",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
           "redistribution_ok": true,
-          "modified_by_us": false
+          "modified_by_us": true
         }
       ]
     },
@@ -61,13 +61,13 @@
           "url": "files/corne/minimumfilament.stl",
           "hosted": true,
           "size_kb": 532.1,
-          "author": "kathiravanbtm",
-          "author_url": "https://github.com/kathiravanbtm",
-          "license": "MIT",
-          "license_url": "https://opensource.org/license/mit",
-          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/minimumfilament.stl",
+          "author": "Daniel Yordanov",
+          "author_url": "https://www.printables.com/@dyordanov101_4040644",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
           "redistribution_ok": true,
-          "modified_by_us": false
+          "modified_by_us": true
         }
       ]
     },
@@ -91,13 +91,30 @@
           "url": "files/corne/lowprofile.stl",
           "hosted": true,
           "size_kb": 282.7,
-          "author": "kathiravanbtm",
-          "author_url": "https://github.com/kathiravanbtm",
-          "license": "MIT",
-          "license_url": "https://opensource.org/license/mit",
-          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/lowprofile.stl",
+          "author": "Daniel Yordanov",
+          "author_url": "https://www.printables.com/@dyordanov101_4040644",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
           "redistribution_ok": true,
-          "modified_by_us": false
+          "modified_by_us": true
+        },
+        {
+          "id": "low-profile-tented-case-left",
+          "label": "Lowprofile_case_tented.stl",
+          "role": "case",
+          "side": "left",
+          "format": "stl",
+          "url": "files/corne/Lowprofile_case_tented.stl",
+          "hosted": true,
+          "size_kb": 510.6,
+          "author": "Daniel Yordanov",
+          "author_url": "https://www.printables.com/@dyordanov101_4040644",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
+          "redistribution_ok": true,
+          "modified_by_us": true
         }
       ]
     },
@@ -121,13 +138,13 @@
           "url": "files/corne/standard.stl",
           "hosted": true,
           "size_kb": 214.3,
-          "author": "kathiravanbtm",
-          "author_url": "https://github.com/kathiravanbtm",
-          "license": "MIT",
-          "license_url": "https://opensource.org/license/mit",
-          "source_url": "https://github.com/kathiravanbtm/simplesplitkeyboard/blob/main/files/corne/standard.stl",
+          "author": "Daniel Yordanov",
+          "author_url": "https://www.printables.com/@dyordanov101_4040644",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://www.printables.com/model/1516585-budget-wireless-corne-split-ergonomic-keyboard",
           "redistribution_ok": true,
-          "modified_by_us": false
+          "modified_by_us": true
         }
       ]
     }
