@@ -111,6 +111,27 @@ export function createScene({ stage, file, onLoaded, onError }) {
 
     try {
       geometry = loadedGeometry;
+      const normals = geometry.getAttribute("normal");
+      let recalculateNormals = !normals;
+      if (normals) {
+        for (let index = 0; index < normals.count; index += 1) {
+          const x = normals.getX(index);
+          const y = normals.getY(index);
+          const z = normals.getZ(index);
+          if (
+            !Number.isFinite(x) ||
+            !Number.isFinite(y) ||
+            !Number.isFinite(z) ||
+            x * x + y * y + z * z === 0
+          ) {
+            recalculateNormals = true;
+            break;
+          }
+        }
+      }
+      if (recalculateNormals) {
+        geometry.computeVertexNormals();
+      }
       geometry.computeBoundingBox();
       geometry.computeBoundingSphere();
       geometry.center();

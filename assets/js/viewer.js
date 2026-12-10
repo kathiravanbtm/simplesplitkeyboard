@@ -116,7 +116,7 @@ export function mountViewer(host, file, options = {}) {
     placeholder.replaceChildren(createMessage("viewer-hint", "Loading preview..."));
     status.textContent = "Loading preview.";
 
-    import("./viewer-scene.js?v=2")
+    import("./viewer-scene.js?v=3")
       .then(({ createScene }) => {
         if (disposed) {
           return;
