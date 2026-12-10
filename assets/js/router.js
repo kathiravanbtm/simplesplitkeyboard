@@ -669,7 +669,7 @@ function buildFileBar(model, variant, selectedFileId) {
 
 async function mountPreview(panel, file, request) {
   try {
-    const { mountViewer } = await import("./viewer.js?v=2");
+    const { mountViewer } = await import("./viewer.js?v=3");
     if (request !== viewerRequest) {
       return;
     }
