@@ -19,7 +19,7 @@
       "status": "untested",
       "summary": "",
       "bom": [],
-      "image": "",
+      "image": "assets/img/cornedeon/cornedeonmx.webp",
       "print": null,
       "files": [
         {
@@ -49,7 +49,7 @@
       "status": "untested",
       "summary": "",
       "bom": [],
-      "image": "",
+      "image": "assets/img/cornedeon/cornedeonmxtented.webp",
       "print": null,
       "files": [
         {
@@ -79,7 +79,7 @@
       "status": "untested",
       "summary": "",
       "bom": [],
-      "image": "",
+      "image": "assets/img/cornedeon/choc.webp",
       "print": null,
       "files": [
         {
@@ -143,7 +143,7 @@
       "status": "untested",
       "summary": "",
       "bom": [],
-      "image": "",
+      "image": "assets/img/cornedeon/choc_tented.webp",
       "print": null,
       "files": [
         {
