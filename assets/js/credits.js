@@ -60,7 +60,8 @@ function renderFile(file) {
   }
 
   if (file.modified_by_us === true) {
-    credit.append(document.createTextNode(". Modified by kathiravanbtm"));
+    const note = file.modification_note || "Modified by kathiravanbtm";
+    credit.append(document.createTextNode(`. ${note}`));
   }
 
   credit.append(document.createTextNode(". License: "));

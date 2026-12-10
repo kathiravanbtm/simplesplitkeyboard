@@ -6,7 +6,7 @@ import {
   mountSupportCards,
   setPageTitle,
   focusHeading,
-} from "./shell.js?v=2";
+} from "./shell.js?v=3";
 
 const homeView = document.getElementById("home-view");
 const workspaceView = document.getElementById("workspace-view");
@@ -315,6 +315,11 @@ function fileCredit(file) {
     credit.append(authorLink);
   } else {
     credit.append(document.createTextNode(file.author));
+  }
+
+  if (file.modified_by_us === true) {
+    const note = file.modification_note || "Modified by kathiravanbtm";
+    credit.append(document.createTextNode(`. ${note}`));
   }
 
   credit.append(document.createTextNode(". License: "));
