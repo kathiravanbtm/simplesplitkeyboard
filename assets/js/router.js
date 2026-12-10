@@ -705,7 +705,19 @@ function renderPreview(model, variant, selectedFile) {
   const panel = document.createElement("div");
   panel.className = "viewer-panel";
 
-  if (selectedFile && !isTodo(selectedFile.url)) {
+  if (selectedFile && selectedFile.format !== "stl") {
+    panel.append(
+      paragraph(
+        "This file is not an STL and cannot be previewed here. Use its download link in Files.",
+      ),
+    );
+  } else if (!selectedFile && !files.some((file) => file.format === "stl")) {
+    panel.append(
+      paragraph(
+        "These files are not STLs and cannot be previewed here. Use their download links in Files.",
+      ),
+    );
+  } else if (selectedFile && !isTodo(selectedFile.url)) {
     panel.append(emptyState("The 3D preview is loading."));
     mountPreview(panel, selectedFile, viewerRequest);
   } else if (selectedFile) {
