@@ -124,6 +124,8 @@ function renderModelGrid() {
     keys.className = "model-tile-keys";
     if (typeof model.keys === "number" || typeof model.keys === "string") {
       keys.textContent = `${model.keys} keys`;
+    } else if (model.variants?.length > 0) {
+      keys.textContent = `${model.variants.length} variants`;
     } else {
       keys.textContent = "Key count not set";
       keys.classList.add("empty-inline");
